@@ -48,7 +48,7 @@ This release does not contain the functionalities of V3.2.0
 * [Issue C131](https://sbfspot.codeplex.com/workitem/131): Donation status changes 'lost' in v3.1.1
 * [Issue C133](https://sbfspot.codeplex.com/workitem/133): 123Solar: There is no data to export!
 ----
-## Read [discussion:this thread](645251) about V3.1.1 retirement.
+## Read [this thread](https://sbfspot.codeplex.com/discussions/645251) about V3.1.1 retirement.
 ## ~~3.1.1 (08-SEP-2015) (bugfix release)~~
 ### Enhancements:
 * Improved -apl command line switch (Set Active Power Limit)
@@ -287,19 +287,23 @@ WTP 9000TL-20
 ----
 ## ~~2.0.7 (18-SEP-2013) (Interim Release)~~
 ~~First attempt to support Speedwire/Ethernet.~~
+
 ----
 ## 2.1.0-RC5 (16-SEP-2013)
 ### Fixes:
 * Init function redesigned (added code to rebuild network)
 * Introduced MIS_Enabled(0|1) config parameter
 * [Issue 86](https://code.google.com/p/sma-spot/issues/detail?id=86): Added STP 9000 TL-20
+
 ----
 ## 2.0.6a (12-AUG-2013) (Interim Release)
 Added support for [123solar](http://www.123solar.org) (by Aldesr)
+
 ----
 ## 2.1.0-RC4 (17-JUL-2013)
 ### Fixes:
 Init function redesigned
+
 ----
 ## 2.1.0-RC3 (13-JUL-2013)
 ### Fixes:
@@ -307,6 +311,7 @@ PacketID mismatch problem with MIS finally(?) solved
 
 ### Remarks
 There is still an issue when your SMA® network has more than 1 master (Webbox® / Sunnybeam® / SunnyExplorer®...)
+
 ----
 ## 2.1.0-RC2 (09-JUL-2013)
 ### Fixes:
@@ -337,6 +342,7 @@ SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
 SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
 }}
 **Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+
 ----
 ## 2.1.0-RC1 (27-JUN-2013)
 ### Fixes:
@@ -373,6 +379,7 @@ SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
 SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
 }}
 **Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+
 ----
 ## 2.0.6 (09-JUN-2013)
 ### Fixes:
@@ -407,6 +414,7 @@ SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
 SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
 }}
 **Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+
 ----
 ## 2.0.5 (09-APR-2013)
 ### Fixes:
@@ -417,6 +425,7 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 ### Changes & Enhancements
 * Added Inverter Status (Condition) and GridRelay Status to Spotdata.cfg
 * Added VoltageLogging parameter to config file to log AC or DC to PVoutput
+
 ----
 ## 2.0.4 (19-MAR-2013)
 ### Fixes:
@@ -440,6 +449,7 @@ STP15000TLHE-10  STP20000TLHE-10  STP15000TLEE-10  STP20000TLEE-10
 SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
 SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
 }}
+
 ----
 ## 2.0.3 (12-MAR-2013)
 Special thanks to Gerd Schnuff
@@ -450,6 +460,7 @@ Special thanks to Gerd Schnuff
 ### Changes & Enhancements
 * New config item: SunRSOffset -> Offset to start before sunrise and end after sunset (0-3600 - default 900 seconds)
 * Login as "installer" (special request)
+
 ----
 ## 2.0.2 (07-MAR-2013)
 ### Fixes:
@@ -457,27 +468,33 @@ Special thanks to Gerd Schnuff
 * [Issue 23](https://code.google.com/p/sma-spot/issues/detail?id=23): AC voltage not uploaded to PVoutput
 ### Changes & Enhancements
 * Support for PVDiary OutputPath: %Y expanded to year (See config file for details) - PVDiary is an online monitoring tool for Belgium and The Netherlands only
+
 ----
 ## 2.0.1 (28-FEB-2013)
 ### Changes & Enhancements
 * Added -finq command line argument (see help -?)
+
 ----
 ## 2.0.0 (22-FEB-2013)
 ### Changes & Enhancements
 Uploads Power/Energy/AC Voltage to PVoutput.org
+
 ----
 ## 1.5.6 (21-FEB-2013)
 ### Fixes:
 * [Issue 16](https://code.google.com/p/sma-spot/issues/detail?id=16): Arbitrary "Logon failed. Check 'USER' Password" errors
+
 ----
 ## 1.5.4 (14-FEB-2013) - Quick fix for V153
 ### Fixes:
 Issue Archived daydata stops at 03:05
+
 ----
 ## 1.5.3 (12-FEB-2013)
 ### Changes & Enhancements
 * Code refactoring
 * Better protocol handling
+
 ----
 ## 1.4.4 (19-DEC-2012)
 ### Fixes:
@@ -485,19 +502,23 @@ Issue Archived daydata stops at 03:05
 ### Changes & Enhancements
 * -ad90 and -am60 request implemented (5000TL-20)
 * added different config parameters to tailor csv files for manual output to pvoutput
+
 ----
 ## 1.4.3 (09-DEC-2012)
 ### Changes & Enhancements
 * [Issue 12](https://code.google.com/p/sma-spot/issues/detail?id=12): This release implements issue 12 (feature request)
 * A new config setting has been created to enable/disable this feature: SynchTime
+
 ----
 ## 1.4.2 (01-DEC-2012)
 ### Fixes:
 * [Issue 9](https://code.google.com/p/sma-spot/issues/detail?id=9): Missing a day (monthdata export bug)
+
 ----
 ## 1.4.1 (07-NOV-2012)
 ### Changes & Enhancements
 * New option in config file: DecimalPoint=comma|point
+
 ----
 ## 1.4.0 (30-OCT-2012)
 ### Fixes:
@@ -507,6 +528,7 @@ Issue Archived daydata stops at 03:05
 * More robust parameter checking
 ### Changes & Enhancements
 * db# & -mb# command line arguments replaced by -ad# & -am# (see help -?)
+
 ----
 ## 1.3.7 (26-OCT-2012)
 ### Fixes:
@@ -515,23 +537,30 @@ Issue Archived daydata stops at 03:05
 2 extra commandline parameters are added:
 * -db# gets the Archive data of #Days Back (if omitted  or 0=today's values, 1=yesterday and so on...
 * -mb# gets the Archive data of #Months Back (if omitted  or 0=this month's values, 1=previous month and so on...
+
 ----
 ## 1.3.6 (24-OCT-2012)
 Changes not tracked
+
 ----
 ## 1.3.4 (04-OCT-2012)
 Changes not tracked
+
 ----
 ## 1.2.0 (13-SEP-2012)
 Changes not tracked
+
 ----
 ## 1.1.0 (11-SEP-2012)
 Changes not tracked
+
 ----
 ## The very first version was released 29-AUG-2012
+
 ----
 #### Registered Trademarks
 SMA, Speedwire, Sunny Webbox, Sunny Home Manager, Sunny Beam, Sunny Boy, Windy Boy and Sunny Explorer are registered trademarks of [SMA Solar Technology AG](http://www.sma.de)
+
 ----
 
 
