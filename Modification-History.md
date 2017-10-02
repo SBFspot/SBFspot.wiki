@@ -179,13 +179,13 @@ Contains code of 2.2.11 and 2.3.0 (unreleased)
 New dependency: [boost](http://www.boost.org)
 You need to install **libboost-all-dev**
 ### Fixes:
-* [Issue G49](https://code.google.com/p/sma-spot/issues/detail?id=49): Extension demand for option read "archive daily" files (-ad##)
-* [Issue G60](https://code.google.com/p/sma-spot/issues/detail?id=60): Wrong power calculation
-* [Issue G61](https://code.google.com/p/sma-spot/issues/detail?id=61): PVoutput non-cum. Edaytotal vs cum. ETotal
+* Issue G49: Extension demand for option read "archive daily" files (-ad##)
+* Issue G60: Wrong power calculation
+* Issue G61: PVoutput non-cum. Edaytotal vs cum. ETotal
 	* Added **CumulativeEnergy** flag to config file
-* [Issue G84](https://code.google.com/p/sma-spot/issues/detail?id=84): Enhance compatibility of daily .csv file with that of Sunny Explorer
-* [Issue G90](https://code.google.com/p/sma-spot/issues/detail?id=90): Request to enhance the -cfg parameter
-* [Issue G104](https://code.google.com/p/sma-spot/issues/detail?id=104): Enhance user information for contradicting settings: example pvoutput=0 <-> -u
+* Issue G84: Enhance compatibility of daily .csv file with that of Sunny Explorer
+* Issue G90: Request to enhance the -cfg parameter
+* Issue G104: Enhance user information for contradicting settings: example pvoutput=0 <-> -u
 * Fixed "Packet ID mismatch" in superlong packet streams
 ### Enhancements:
 * Added Readout of Inverter's Temperature
@@ -293,7 +293,7 @@ WTP 9000TL-20
 ### Fixes:
 * Init function redesigned (added code to rebuild network)
 * Introduced MIS_Enabled(0|1) config parameter
-* [Issue 86](https://code.google.com/p/sma-spot/issues/detail?id=86): Added STP 9000 TL-20
+* Issue G86: Added STP 9000 TL-20
 
 ----
 ## 2.0.6a (12-AUG-2013) (Interim Release)
@@ -315,41 +315,43 @@ There is still an issue when your SMA® network has more than 1 master (Webbox®
 ----
 ## 2.1.0-RC2 (09-JUL-2013)
 ### Fixes:
-* [Issue 32](https://code.google.com/p/sma-spot/issues/detail?id=32): Commands have TimeOut - (BT interaction still active)
-* [Issue 74](https://code.google.com/p/sma-spot/issues/detail?id=74): Not all command line arguments shown
-* [Issue 78](https://code.google.com/p/sma-spot/issues/detail?id=78): Show the SusyId and Serial nmbr in the StdOut file
+* Issue G32: Commands have TimeOut - (BT interaction still active)
+* Issue G74: Not all command line arguments shown
+* Issue G78: Show the SusyId and Serial nmbr in the StdOut file
 * PacketID mismatch problem with MIS
 ### Changes & Enhancements
 * Added SMC6000TL
 
 Recognized inverters:
-{{
-SB1200           SB2500           SB3000           SB3300
-SB1600TL         SB2100TL         SB3600TL
-SB1300TL-10      SB1600TL-10
-SB3000TL-20      SB4000TL-20      SB5000TL-20
-SB3000TL-21      SB3600TL-21      SB4000TL-21      SB5000TL-21
-SB2500TLST-21    SB3000TLST-21
+
+|||||||
+|---|---|---|---|---|---|
+SB1200|SB2500|SB3000|SB3300
+SB1600TL|SB2100TL|SB3600TL
+SB1300TL-10|SB1600TL-10
+SB3000TL-20|SB4000TL-20|SB5000TL-20
+SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
+SB2500TLST-21|SB3000TLST-21
 SB3300TL HC
-SB2000HF-30      SB2500HF-30      SB3000HF-30
-SMC5000A         SMC6000A
+SB2000HF-30|SB2500HF-30|SB3000HF-30
+SMC5000A|SMC6000A
 SMC6000TL
-STP5000TL-20     STP6000TL-20     STP7000TL-20
-STP8000TL-10     STP10000TL-10    STP12000TL-10    STP15000TL-10    STP17000TL-10
-STP15000TLHE-10  STP20000TLHE-10
-STP15000TLEE-10  STP20000TLEE-10
-SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
-SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
-}}
+STP5000TL-20|STP6000TL-20|STP7000TL-20
+STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
+STP15000TLHE-10|STP20000TLHE-10
+STP15000TLEE-10|STP20000TLEE-10
+SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
+SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
+
 **Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
 
 ----
 ## 2.1.0-RC1 (27-JUN-2013)
 ### Fixes:
-* [Issue 57](https://code.google.com/p/sma-spot/issues/detail?id=57): Create Unique SUSyID/Serial for application
-* [Issue 62](https://code.google.com/p/sma-spot/issues/detail?id=62): New Inverters
-* [Issue 63](https://code.google.com/p/sma-spot/issues/detail?id=63): Added VoltLogging=NONE to config
-* [Issue 71](https://code.google.com/p/sma-spot/issues/detail?id=71): Webbox/Standard header configurable
+* Issue 57: Create Unique SUSyID/Serial for application
+* Issue 62: New Inverters
+* Issue 63: Added VoltLogging=NONE to config
+* Issue 71: Webbox/Standard header configurable
 ### Changes & Enhancements
 * Multi Inverter Support (MIS)
 * Added SB1300TL-10
@@ -383,9 +385,9 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 ----
 ## 2.0.6 (09-JUN-2013)
 ### Fixes:
-* [Issues 50](https://code.google.com/p/sma-spot/issues/detail?id=50), [51](https://code.google.com/p/sma-spot/issues/detail?id=51): sunrise/sunset problem
-* [Issue 54](https://code.google.com/p/sma-spot/issues/detail?id=54): CSV exporting - wrong "delimiter" - "/" instead of "."
-* [Issues 55](https://code.google.com/p/sma-spot/issues/detail?id=55), [56](https://code.google.com/p/sma-spot/issues/detail?id=56): BT_Close() never called
+* Issues 50,51: sunrise/sunset problem
+* Issue 54: CSV exporting - wrong "delimiter" - "/" instead of "."
+* Issues 55,56: BT_Close() never called
 ### Changes & Enhancements
 * Added STP5000TL-20
 * Added STP8000TL-20
@@ -418,9 +420,9 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 ----
 ## 2.0.5 (09-APR-2013)
 ### Fixes:
-* [Issue 33](https://code.google.com/p/sma-spot/issues/detail?id=33): buffer overflow detected: ./SBFspot terminated when exporting to csv
-* [Issue 38](https://code.google.com/p/sma-spot/issues/detail?id=38): Add current time when sending errors to stderr (Enhancement)
-* [Issue 41](https://code.google.com/p/sma-spot/issues/detail?id=41): Logon failed. Check 'USER' Password
+* Issue 33: buffer overflow detected: ./SBFspot terminated when exporting to csv
+* Issue 38: Add current time when sending errors to stderr (Enhancement)
+* Issue 41: Logon failed. Check 'USER' Password
 * Better protocol handling for multiple inverter plants
 ### Changes & Enhancements
 * Added Inverter Status (Condition) and GridRelay Status to Spotdata.cfg
@@ -429,8 +431,8 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 ----
 ## 2.0.4 (19-MAR-2013)
 ### Fixes:
-* [Issues 27](https://code.google.com/p/sma-spot/issues/detail?id=27): Unknown Inverter Type in version 2.03
-* [Issues 28](https://code.google.com/p/sma-spot/issues/detail?id=28): CSV Extended header delimiter is hard coded to "semicolon"
+* Issues 27: Unknown Inverter Type in version 2.03
+* Issues 28: CSV Extended header delimiter is hard coded to "semicolon"
 * minor issue with Firmware version printout
 ### Changes & Enhancements
 Recognizes these inverters:
@@ -454,8 +456,8 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 ## 2.0.3 (12-MAR-2013)
 Special thanks to Gerd Schnuff
 ### Fixes:
-* [Issue 10](https://code.google.com/p/sma-spot/issues/detail?id=10): false inverter name
-* [Issue 25](https://code.google.com/p/sma-spot/issues/detail?id=25): Exporting/Collecting data cuts off a bit too early
+* Issue 10: false inverter name
+* Issue 25: Exporting/Collecting data cuts off a bit too early
 * A lot of code changes to improve protocol handling
 ### Changes & Enhancements
 * New config item: SunRSOffset -> Offset to start before sunrise and end after sunset (0-3600 - default 900 seconds)
@@ -464,8 +466,8 @@ Special thanks to Gerd Schnuff
 ----
 ## 2.0.2 (07-MAR-2013)
 ### Fixes:
-* [Issue 20](https://code.google.com/p/sma-spot/issues/detail?id=20): Version 2.0.1 has lost a grip of time
-* [Issue 23](https://code.google.com/p/sma-spot/issues/detail?id=23): AC voltage not uploaded to PVoutput
+* Issue 20: Version 2.0.1 has lost a grip of time
+* Issue 23: AC voltage not uploaded to PVoutput
 ### Changes & Enhancements
 * Support for PVDiary OutputPath: %Y expanded to year (See config file for details) - PVDiary is an online monitoring tool for Belgium and The Netherlands only
 
@@ -482,7 +484,7 @@ Uploads Power/Energy/AC Voltage to PVoutput.org
 ----
 ## 1.5.6 (21-FEB-2013)
 ### Fixes:
-* [Issue 16](https://code.google.com/p/sma-spot/issues/detail?id=16): Arbitrary "Logon failed. Check 'USER' Password" errors
+* Issue 16: Arbitrary "Logon failed. Check 'USER' Password" errors
 
 ----
 ## 1.5.4 (14-FEB-2013) - Quick fix for V153
@@ -498,7 +500,7 @@ Issue Archived daydata stops at 03:05
 ----
 ## 1.4.4 (19-DEC-2012)
 ### Fixes:
-* [Issue 12](https://code.google.com/p/sma-spot/issues/detail?id=12): Synchtime works now - Users with inverters without RT clock like 1600TL should upgrade
+* Issue 12: Synchtime works now - Users with inverters without RT clock like 1600TL should upgrade
 ### Changes & Enhancements
 * -ad90 and -am60 request implemented (5000TL-20)
 * added different config parameters to tailor csv files for manual output to pvoutput
@@ -506,13 +508,13 @@ Issue Archived daydata stops at 03:05
 ----
 ## 1.4.3 (09-DEC-2012)
 ### Changes & Enhancements
-* [Issue 12](https://code.google.com/p/sma-spot/issues/detail?id=12): This release implements issue 12 (feature request)
+* Issue 12: This release implements issue 12 (feature request)
 * A new config setting has been created to enable/disable this feature: SynchTime
 
 ----
 ## 1.4.2 (01-DEC-2012)
 ### Fixes:
-* [Issue 9](https://code.google.com/p/sma-spot/issues/detail?id=9): Missing a day (monthdata export bug)
+* Issue 9: Missing a day (monthdata export bug)
 
 ----
 ## 1.4.1 (07-NOV-2012)
@@ -522,8 +524,8 @@ Issue Archived daydata stops at 03:05
 ----
 ## 1.4.0 (30-OCT-2012)
 ### Fixes:
-* [Issue 2](https://code.google.com/p/sma-spot/issues/detail?id=2): ArchiveDataRec struct members - Last day is included in Arch Month data
-* [Issue 4](https://code.google.com/p/sma-spot/issues/detail?id=4): Program crash when BT signal is low
+* Issue 2: ArchiveDataRec struct members - Last day is included in Arch Month data
+* Issue 4: Program crash when BT signal is low
 * Strange "Checksum 7E" bug fixed in Arch Day/Month data
 * More robust parameter checking
 ### Changes & Enhancements
