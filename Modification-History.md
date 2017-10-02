@@ -1,10 +1,12 @@
 ## 3.3.3 (09-JAN-2017) (unreleased bugfix)
 ### Fixes:
 * [Issue C167](https://sbfspot.codeplex.com/workitem/167): SMA SB6.0-US Communication Hanging
+
 ----
 ## 3.3.2 (20-SEP-2016) (patch)
 ### Fixes:
 * [Issue C160](https://sbfspot.codeplex.com/workitem/160): Doesn't compile with gcc 6.1.1 (Fedora 24)
+
 ----
 ## 3.3.1 (31-MAY-2016) (minor release - stable)
 This release does not contain the functionalities of V3.2.0
@@ -16,22 +18,26 @@ This release does not contain the functionalities of V3.2.0
 	* SynchTime=30  -> Time is adjusted once a month
 ### Fixes:
 * [Issue C150](https://sbfspot.codeplex.com/workitem/150): SBFspotUploadDaemon not uploading after upgrade to Ubuntu 16.04
+
 ----
 ## 3.3.0 (05-APR-2016) (minor release - beta)
 ### Enhancements:
 * Added functionality to set plant time (Only for Bluetooth devices)
 	* When enabled, keep plant time in sync with host time automatically (SynchTimeLow and SynchTimeHigh config options added)
 	* Set plant time once per day/week with -settime command line argument
+
 ----
 ## 3.2.0 (beta)
 ### Enhancements:
 * Added support for SB 240 & Multigate-10
 * Added XML export -xml
+
 ----
 ## 3.1.5 (05-APR-2016) (bugfix release)
 ### Fixes:
 * [Issue C126](https://sbfspot.codeplex.com/workitem/126): Sync time issue
 * [Issue C138](https://sbfspot.codeplex.com/workitem/138): Segfault when SMA is not ready after sun up (was not fixed in 3.1.4)
+
 ----
 ## 3.1.4 (02-MAR-2016) (bugfix release)
 ### Fixes:
@@ -47,14 +53,16 @@ This release does not contain the functionalities of V3.2.0
 * [Issue C129](https://sbfspot.codeplex.com/workitem/129): SBFspotUploadDaemon 3.1.1 gives error message
 * [Issue C131](https://sbfspot.codeplex.com/workitem/131): Donation status changes 'lost' in v3.1.1
 * [Issue C133](https://sbfspot.codeplex.com/workitem/133): 123Solar: There is no data to export!
+
 ----
-## Read [this thread](https://sbfspot.codeplex.com/discussions/645251) about V3.1.1 retirement.
 ## ~~3.1.1 (08-SEP-2015) (bugfix release)~~
+:heavy_exclamation_mark: Read [this thread](https://sbfspot.codeplex.com/discussions/645251) about V3.1.1 retirement.
 ### Enhancements:
 * Improved -apl command line switch (Set Active Power Limit)
 ### Fixes:
 * [Issue C113](https://sbfspot.codeplex.com/workitem/113): Communication issues with Sunny Boy 1.5
 * [Issue C127](https://sbfspot.codeplex.com/workitem/127): SBFspot-3.1.0 doesn't build on CentOS_6
+
 ----
 ## 3.1.0 (29-JUL-2015) (beta)
 ### Enhancements:
@@ -68,6 +76,7 @@ This release does not contain the functionalities of V3.2.0
 * [Issue C110](https://sbfspot.codeplex.com/workitem/110): Arch Linux: SBFspot does not compile with BOOST 1.58
 * [Issue C115](https://sbfspot.codeplex.com/workitem/115): Monthdata shifted 1 day
 * [Issue C118](https://sbfspot.codeplex.com/workitem/118): Compile error in boost_ext.cpp
+
 ----
 ## 3.0.8 (24-MAY-2015) Bugfix Release (beta)
 ### Fixes:
@@ -75,6 +84,7 @@ This release does not contain the functionalities of V3.2.0
 * [Issue C109](https://sbfspot.codeplex.com/workitem/109): Bad request 400: Power value too high for system size
 ### Enhancements:
 * Added -startdate CLI option
+
 ----
 ## 3.0.7 (19-APR-2015) Bugfix Release (beta)
 ### Fixes:
@@ -83,23 +93,27 @@ This release does not contain the functionalities of V3.2.0
 * [Issue C103](https://sbfspot.codeplex.com/workitem/103): Eleminate confusion: apply name: session-id iso SN
 * [Issue C105](https://sbfspot.codeplex.com/workitem/105): Error in calculating Power Output - Too High
 * [Issue C106](https://sbfspot.codeplex.com/workitem/106): Compilation error of v307
+
 ----
 ## 3.0.6 (23-FEB-2015) Bugfix Release (unreleased beta)
 ### Enhancements:
 Although not tested by me, I've been told this SBFspot version compiles and runs successfully on MIPS router with [OpenWRT](https://openwrt.org)
 ### Fixes:
 * [Issue C98](https://sbfspot.codeplex.com/workitem/98): Inverter Serial wrong on big endian architecture
+
 ----
 ## 3.0.5 (30-DEC-2014) Bugfix Release (beta)
 ### Fixes:
 * [Issue C58](https://sbfspot.codeplex.com/workitem/58): Crash when modif of user-defined params
 * [Issue C79](https://sbfspot.codeplex.com/workitem/79): Sigsegv using mysql export
 * ~~ [Issue C89](https://sbfspot.codeplex.com/workitem/89): Error during reading data from convertor~~
+
 ----
 ## 3.0.4 (21-DEC-2014) Bugfix Release (beta)
 **BT devices only**
 ### Fixes:
 * [Issue C76](https://sbfspot.codeplex.com/workitem/76): SBFspot in loop
+
 ----
 ## 3.0.3 (15-DEC-2014) Bugfix Release
 ### Fixes:
@@ -108,6 +122,7 @@ Although not tested by me, I've been told this SBFspot version compiles and runs
 * [Issue C84](https://sbfspot.codeplex.com/workitem/84): Mismatch between extracted config in stdout and SBFspot.cfg
 * [Issue C87](https://sbfspot.codeplex.com/workitem/87): Unknown Inverter Type for SB7000TL-US-22
 * [Issue C88](https://sbfspot.codeplex.com/workitem/88): Version check problem MySQL
+
 ----
 ## 3.0.2 (09-NOV-2014) Bugfix Release
 ### Fixes:
@@ -117,6 +132,7 @@ Although not tested by me, I've been told this SBFspot version compiles and runs
 * [Issue C72](https://sbfspot.codeplex.com/workitem/72): 123solar and SMA - temperature
 * [Issue C73](https://sbfspot.codeplex.com/workitem/73): Endianness issue
 * [Issue C74](https://sbfspot.codeplex.com/workitem/74): Double data in Monthdata tables
+
 ----
 ## 3.0.1 (11-SEP-2014)
 ### Enhancements:
@@ -127,6 +143,7 @@ Although not tested by me, I've been told this SBFspot version compiles and runs
 ### Fixes:
 * [Issue C54](https://sbfspot.codeplex.com/workitem/54): Wrong data in month-output; Shifted 1 day
 * [Issue C55](https://sbfspot.codeplex.com/workitem/55): Upload error with SQLite
+
 ----
 ## 3.0.0 (29-AUG-2014) 2nd Birthday Release
 ### Enhancements:
@@ -138,10 +155,12 @@ Although not tested by me, I've been told this SBFspot version compiles and runs
 * [Issue C41](https://sbfspot.codeplex.com/workitem/41): SB2000HF-30 - smaspot v > 2.06 - incorrect
 * [Item](https://sbfspot.codeplex.com/discussions/560691): getSystemData() returned -1: Unknown error
 * Various items: Uninitialized inverterdata
+
 ----
 ## 2.4.5a (17-AUG-2014)
 ### Fixes:
 * [Issue C46](https://sbfspot.codeplex.com/workitem/46): SBFspot not silent when running with -q (123Solar users only)
+
 ----
 ## 2.4.5 (28-MAY-2014)
 In complex setups (including Webbox®, Sunny Home Manager®, SMA® radio-controlled sockets, etc...) it is now possible to connect directly to your inverter. To take advantage of this feature, you need to set MIS_Enabled=0
@@ -150,18 +169,22 @@ When you have multiple inverters, you will need a config for each inverter
 * [Issue C36](https://sbfspot.codeplex.com/workitem/36): SBFspot >2.06a incompatible with SMA Webbox®
 * [Issue C25](https://sbfspot.codeplex.com/workitem/25): Fail to read 2nd Inverter
 * [Issue C16](https://sbfspot.codeplex.com/workitem/16): Problem with SMA homemanager®
+
 ----
 ## 2.4.4 (27-APR-2014)
 ### Fixes:
 * [Issue C30](https://sbfspot.codeplex.com/workitem/30): Events incorrectly decoded (64-bit Linux only)
+
 ----
 ## 2.4.3 (Unreleased)
 ### Fixes:
 * Fix for half hour timezones (eg Adelaide)
+
 ----
 ## 2.4.2 (31-MAR-2014)
 ### Fixes:
 * [Issue C17+23](https://sbfspot.codeplex.com/workitem/23): Day archive fails due to DST transition (Thanks Ruud_B for the fix provided)
+
 ----
 ## 2.4.1 (16-FEB-2014)
 ### Fixes:
@@ -173,6 +196,7 @@ When you have multiple inverters, you will need a config for each inverter
 * MIS disabled by default
 * Updated cfg file with new parameters
 * Added CSV export for battery inverters (Sunny Island)
+
 ----
 ## 2.4.0 (02-FEB-2014) (beta)
 Contains code of 2.2.11 and 2.3.0 (unreleased)
@@ -200,18 +224,22 @@ You need to install **libboost-all-dev**
 * Added Error handling Speedwire INIT
 * Added **-loadlive** command line parameter for easy live upload to [PVOutput](http:\\pvoutput.org/loadlive.jsp)
 * Preparation for better timezone handling
-	* Added **Timezone** option to config file. See +{"date_time_zonespec.csv"}+ for valid timezones.
+	* Added **Timezone** option to config file. See "date_time_zonespec.csv" for valid timezones.
+
 ----
 ## 2.2.11 (18-DEC-2013) (beta)
 * Fixed IP address supported
+
 ----
 ## 2.2.10 (02-DEC-2013)
 * bugfix: Application crash while retrieving archived monthdata (Speedwire only)
+
 ----
 ## 2.2.8 (26-NOV-2013)
 ### Enhancements:
 * Speedwire support
 * Sunny Island support (limited)
+
 ----
 ## 2.1.1 (21-OCT-2013) (Interim Release)
 ### Enhancements:
@@ -343,7 +371,7 @@ STP15000TLEE-10|STP20000TLEE-10
 SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
 SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
 
-**Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
 
 ----
 ## 2.1.0-RC1 (27-JUN-2013)
@@ -358,29 +386,31 @@ SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
 * Added STP7000TL-20
 * Webbox compatibility spotdata.csv (new header)
 * Disable spot csv export (-sp0)
-* {"New CFG parameter: CSV_Spot_WebboxHeader"}
+* "New CFG parameter: CSV_Spot_WebboxHeader"
 * Config parameter SynchTime defaults to 'ON' 
 * Code cleanup
 
 Recognized inverters:
-{{
-SB1200           SB2500           SB3000           SB3300
-SB1600TL         SB2100TL         SB3600TL
-SB1300TL-10      SB1600TL-10
-SB3000TL-20      SB4000TL-20      SB5000TL-20
-SB3000TL-21      SB3600TL-21      SB4000TL-21      SB5000TL-21
-SB2500TLST-21    SB3000TLST-21
+
+|||||||
+|---|---|---|---|---|---|
+SB1200|SB2500|SB3000|SB3300
+SB1600TL|SB2100TL|SB3600TL
+SB1300TL-10|SB1600TL-10
+SB3000TL-20|SB4000TL-20|SB5000TL-20
+SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
+SB2500TLST-21|SB3000TLST-21
 SB3300TL HC
-SB2000HF-30      SB2500HF-30      SB3000HF-30
-SMC5000A         SMC6000A
-STP5000TL-20     STP6000TL-20     STP7000TL-20
-STP8000TL-10     STP10000TL-10    STP12000TL-10    STP15000TL-10    STP17000TL-10
-STP15000TLHE-10  STP20000TLHE-10
-STP15000TLEE-10  STP20000TLEE-10
-SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
-SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
-}}
-**Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+SB2000HF-30|SB2500HF-30|SB3000HF-30
+SMC5000A|SMC6000A
+STP5000TL-20|STP6000TL-20|STP7000TL-20
+STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
+STP15000TLHE-10|STP20000TLHE-10
+STP15000TLEE-10|STP20000TLEE-10
+SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
+SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
+
+Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
 
 ----
 ## 2.0.6 (09-JUN-2013)
@@ -395,27 +425,29 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 * [WebSolarLog](http://www.websolarlog.com) support (-wsl)
 * Quiet mode (-q)
 * Disable csv export (-nocsv)
-* {"New CFG parameter: CSV_Spot_TimeSource (Inverter|Computer)"}
+* "New CFG parameter: CSV_Spot_TimeSource (Inverter|Computer)"
 
 Recognized inverters:
-{{
-SB1200           SB2500           SB3000           SB3300
-SB1600TL         SB2100TL         SB3600TL
+
+|||||||
+|----|----|----|----|----|----|
+SB1200|SB2500|SB3000|SB3300
+SB1600TL|SB2100TL|SB3600TL
 SB1600TL-10
-SB3000TL-20      SB4000TL-20      SB5000TL-20
-SB3000TL-21      SB3600TL-21      SB4000TL-21      SB5000TL-21
-SB2500TLST-21    SB3000TLST-21
+SB3000TL-20|SB4000TL-20|SB5000TL-20
+SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
+SB2500TLST-21|SB3000TLST-21
 SB3300TL HC
-SB2000HF-30      SB2500HF-30      SB3000HF-30
-SMC5000A         SMC6000A
-STP5000TL-20     STP6000TL-20     STP8000TL-20
-STP8000TL-10     STP10000TL-10    STP12000TL-10    STP15000TL-10    STP17000TL-10
-STP15000TLHE-10  STP20000TLHE-10
-STP15000TLEE-10  STP20000TLEE-10
-SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
-SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
-}}
-**Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.**
+SB2000HF-30|SB2500HF-30|SB3000HF-30
+SMC5000A|SMC6000A
+STP5000TL-20|STP6000TL-20|STP8000TL-20
+STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
+STP15000TLHE-10|STP20000TLHE-10
+STP15000TLEE-10|STP20000TLEE-10
+SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
+SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
+
+Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
 
 ----
 ## 2.0.5 (09-APR-2013)
@@ -436,21 +468,22 @@ SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US
 * minor issue with Firmware version printout
 ### Changes & Enhancements
 Recognizes these inverters:
-{{
-SB2500           SB3000           SB3300
-SB1600TL         SB2100TL         SB3600TL
+
+|||||||
+|----|----|----|----|----|----|
+SB2500|SB3000|SB3300
+SB1600TL|SB2100TL|SB3600TL
 SB1600TL-10
-SB3000TL-20      SB4000TL-20      SB5000TL-20
-SB3000TL-21      SB3600TL-21      SB4000TL-21      SB5000TL-21
-SB2500TLST-21    SB3000TLST-21
+SB3000TL-20|SB4000TL-20|SB5000TL-20
+SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
+SB2500TLST-21|SB3000TLST-21
 SB3300TL HC
-SB2000HF-30      SB2500HF-30      SB3000HF-30
-SMC5000A         SMC6000A
-STP8000TL-10     STP10000TL-10    STP12000TL-10    STP15000TL-10    STP17000TL-10
-STP15000TLHE-10  STP20000TLHE-10  STP15000TLEE-10  STP20000TLEE-10
-SB4000US         SB5000US         SB6000US         SB7000US         SB8000US
-SB6000TL-US      SB7000TL-US      SB8000TL-US      SB9000TL-US      SB10000TL-US     SB11000TL-US
-}}
+SB2000HF-30|SB2500HF-30|SB3000HF-30
+SMC5000A|SMC6000A
+STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
+STP15000TLHE-10|STP20000TLHE-10|STP15000TLEE-10|STP20000TLEE-10
+SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
+SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
 
 ----
 ## 2.0.3 (12-MAR-2013)
@@ -561,7 +594,7 @@ Changes not tracked
 
 ----
 #### Registered Trademarks
-SMA, Speedwire, Sunny Webbox, Sunny Home Manager, Sunny Beam, Sunny Boy, Windy Boy and Sunny Explorer are registered trademarks of [SMA Solar Technology AG](http://www.sma.de)
+SMA, Speedwire, Sunny Webbox, Sunny Home Manager, Sunny Beam, Sunny Boy, Windy Boy, Sunny Island and Sunny Explorer are registered trademarks of [SMA Solar Technology AG](http://www.sma.de)
 
 ----
 
