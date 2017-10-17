@@ -5,4 +5,6 @@ Migrating your data from SQLite to MySQL is easy. Execute this command:
 **Linux:**
 `sqlite3 SBFspot.db .dump | grep "^INSERT INTO" | sed 's/"//g' | mysql -u SBFspotUser -p --database SBFspot`  
 **Windows:**
-`TODO`
+`TODO`  
+* ### I have a server running MariaDB, can I use this one?
+Yes, MariaDB is a "drop in" replacement for MySQL. SBFspot/MySQL will run without issues with MariaDB. 
