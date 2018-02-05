@@ -9,3 +9,5 @@
 
 [SBFspot V3 install on a Raspberry Pi FR V1.2](https://github.com/SBFspot/SBFspot/files/1696795/SBFspot.V3.install.on.a.Raspberry.Pi.FR.V1.2.pdf)
 
+# **Source Files**
+You can find the latest release [here](https://github.com/SBFspot/SBFspot/releases)
