@@ -1,3 +1,8 @@
+## 3.3.5 (10-OCT-2017) (unreleased bugfix)
+### Fixes:
+* "Invalid chk" (Bluetooth)
+
+----
 ## 3.3.3 (09-JAN-2017) (unreleased bugfix)
 ### Fixes:
 * [Issue C167](https://sbfspot.codeplex.com/workitem/167): SMA SB6.0-US Communication Hanging
