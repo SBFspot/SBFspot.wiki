@@ -1,3 +1,25 @@
+## 3.4.0 (25-FEB-2018) (bugfix release)
+### Fixes:
+* Issue [#43](https://github.com/SBFspot/SBFspot/issues/43)  (CP37) : Line endings in UNIX are not CR/LF
+* Issue [#58](https://github.com/SBFspot/SBFspot/issues/58)  (CP54) : SQL Support for battery inverters
+* Issue [#98](https://github.com/SBFspot/SBFspot/issues/98)  (CP93) : Add PID-File for SBFspotUploadDaemon
+* Issue [#158](https://github.com/SBFspot/SBFspot/issues/158) (CP154): Reference to 'uint64_t' is ambiguous
+* Issue [#171](https://github.com/SBFspot/SBFspot/issues/171) (CP167): SMA SB6.0-US Communication Hanging (See also unreleased V3.3.3)
+* Issue [#173](https://github.com/SBFspot/SBFspot/issues/173) (CP169): fixed path "date_time_zonespec.csv"
+* Issue [#174](https://github.com/SBFspot/SBFspot/issues/174) (CP170): Not completely silent with -q
+* Issue [#177](https://github.com/SBFspot/SBFspot/issues/177) (CP173): MySQL EToday and ETotal as integer
+* Issue [#183](https://github.com/SBFspot/SBFspot/issues/183) (CP179): Not identying new SMA SB 3.6-1 40-AV
+* Issue [#184](https://github.com/SBFspot/SBFspot/issues/184) (CP180): Unknown Inverter Type
+* Issue [#185](https://github.com/SBFspot/SBFspot/issues/185) (CP181): Tool goes to broadcast and search inverter when 10.1.1.1-9 IPs used
+* Issue [#186](https://github.com/SBFspot/SBFspot/issues/186) (CP182): New Sunny Boy inverters are unknown
+
+### Other fixes & improvements
+* Fix SayHello banner printed twice when using -?
+* Fix uncatched logon failure (Speedwire only)
+* Support for Smart Energy Inverters (Solar Inverters with battery)
+* "Invalid chk" (Bluetooth) (See also unreleased V3.3.5)
+
+----
 ## 3.3.5 (10-OCT-2017) (unreleased bugfix)
 ### Fixes:
 * "Invalid chk" (Bluetooth)
