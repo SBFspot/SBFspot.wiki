@@ -1,41 +1,38 @@
-# Under Construction
+# ⭐️ _**Installation**_
 
-# Installation
-
-Install Bluetooth:
-
+**Install Bluetooth:**    
+To avoid installation of printer/scanner/other BT device drivers, the use of `--no-install-recommends` switch is needed (saves about 75Mb disk space)    
 `sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev`
-To avoid installation of printer/scanner/other BT device drivers, the use of --no-install-recommends switch is needed (saves about 75Mb disk space)
 
- When using Speedwire, you need to install bluetooth stuff. There is currently no other option.
+> :warning: When using Speedwire, you need to install bluetooth stuff. There is currently no other option.
 
-Install boost:
-sudo apt-get install libboost-all-dev
+**Install boost:**    
+`sudo apt-get install libboost-all-dev`
 
-Install SQLite:
-sudo apt-get install sqlite3 libsqlite3-dev
+**Install SQLite:**    
+`sudo apt-get install sqlite3 libsqlite3-dev`
 
-Create directories:
-cd /home/pi
-mkdir smadata
-mkdir smadata/logs
+**Create directories:**    
+`cd /home/pi`    
+`mkdir smadata`    
+`mkdir smadata/logs`
 
-Download sourcecode to your Raspberry Pi
-wget –N https://github.com/SBFspot/SBFspot/archive/V3.4.0.tar.gz
+**Download sourcecode to your Raspberry Pi:**    
+`wget –N https://github.com/SBFspot/SBFspot/archive/V3.4.0.tar.gz`
 
-Untar the sourcecode:
-tar -xvf V3.4.0.tar.gz -C SBFspot --strip-components 1
+**Untar the sourcecode:**    
+`tar -xvf V3.4.0.tar.gz -C SBFspot --strip-components 1`
 
-Compile SBFspot with SQLite support:
-cd SBFspot/SBFspot
-make sqlite
+**Compile SBFspot with SQLite support:**    
+`cd SBFspot/SBFspot`    
+`make sqlite`
 
-Install SBFspot in /usr/local/bin/sbfspot.3:
-sudo make install_sqlite
+**Install SBFspot in /usr/local/bin/sbfspot.3:**   
+`sudo make install_sqlite`
 
-Database setup
-cd /home/pi/smadata
-sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql
+# ⭐️ _**Database setup**_    
+`cd /home/pi/smadata`
+`sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`
 
 This should create /home/pi/smadata/SBFspot.db
  If you are upgrading, use Update_340_SQLite.sql
@@ -76,16 +73,16 @@ Testing
 
 Now we can check if there is something in the db (don’t forget the ‘;’ at the end of each query):
 
-cd /home/pi/smadata
-sqlite3 SBFspot.db
-SQLite version 3.7.13 2012-06-11 02:05:22
-Enter ".help" for instructions
-Enter SQL statements terminated with a ";"
-sqlite> select * from vwspotdata;
-2014-08-26 10:32:08|2014-08-26 10:30:00|SB4000TL|SB 4000TL-20|2100276197|127|56|0.37|0.339|345.3|166.73|178|0|0|0.769|0.0|0.0|232.98|0.0|0.0|183|178|0.0|332|14969473|49.96|15967.7|15502.0|64.7059|OK|Closed|36.84
-sqlite> select * from inverters;
-2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0
-sqlite> .quit
+`cd /home/pi/smadata`    
+`sqlite3 SBFspot.db`    
+> SQLite version 3.7.13 2012-06-11 02:05:22    
+> Enter ".help" for instructions    
+> Enter SQL statements terminated with a ";"    
+> sqlite> **`select * from vwspotdata;`**    
+> 2014-08-26 10:32:08|2014-08-26 10:30:00|SB4000TL|SB 4000TL-20|2100276197|127|56|0.37|0.339|345.3|166.73|178|0|0|0.769| 0.0|0.0|232.98|0.0|0.0|183|178|0.0|332|14969473|49.96|15967.7|15502.0|64.7059|OK|Closed|36.84    
+> sqlite> **`select * from inverters;`**    
+> 2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0    
+> sqlite> **`.quit`**    
 
  Make sure you are in the smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
