@@ -30,8 +30,8 @@
 > `sudo make install_sqlite`
 
 # ⭐️ _**Database setup**_    
-> `cd /home/pi/smadata`
-> `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`
+> `cd /home/pi/smadata`    
+> `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`    
 
 This should create /home/pi/smadata/SBFspot.db    
 :warning: If you are upgrading, use Update_340_SQLite.sql    
@@ -57,7 +57,7 @@ Following configuration options have to be modified – The others can keep thei
 •	BTAddress : Bluetooth address of device closest to Raspberry Pi
 •	If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1
 •	IP_Address : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth
- Make sure to comment out BTaddress if using Speedwire and vice versa
+:warning: Make sure to comment out BTaddress when using Speedwire and vice versa
 
 •	Password : Password for user – default is 0000
 •	Plantname : Name for your installation
