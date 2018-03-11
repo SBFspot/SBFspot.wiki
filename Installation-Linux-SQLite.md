@@ -55,15 +55,16 @@ Edit the config file:
 > `sudo nano SBFspot.cfg`
 
 Following configuration options have to be modified – The others can keep their default values.    
-* BTAddress : Bluetooth address of device closest to Raspberry Pi    
+* **BTAddress** : Bluetooth address of device closest to Raspberry Pi    
 If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1    
-* IP_Address : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
-:exclamation: Make sure to comment out BTaddress when using Speedwire and vice versa    
-* Password : Password for user – default is 0000    
-* Plantname : Name for your installation    
-* Latitude and Longitude : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
-* Timezone : See date_time_zonespec.csv    
-* SQL_Database : Path to SQLite db – default /home/pi/smadata/SBFspot.db    
+:exclamation: Make sure to comment out IP_Address.    
+* **IP_Address** : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
+:exclamation: Make sure to comment out BTaddress.    
+* **Password** : Password for user – default is 0000    
+* **Plantname** : Name for your installation    
+* **Latitude** and **Longitude** : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
+* **Timezone** : See date_time_zonespec.csv    
+* **SQL_Database** : Path to SQLite db – default /home/pi/smadata/SBFspot.db    
 
 # ⭐️ _**Testing**_
 > `/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv`    
