@@ -1,9 +1,10 @@
+![SQLite](https://user-images.githubusercontent.com/1931158/31098237-3ca0bf60-a7c2-11e7-81b6-4aedc014560e.jpg)
 # ⭐️ _**Installation**_
 
 **Install Bluetooth:**    
 > `sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev`
 
-:warning: When using Speedwire, you need to install bluetooth stuff. There is currently no other option.
+:exclamation: When using Speedwire, you need to install bluetooth stuff. There is currently no other option.
 
 **Install boost:**    
 > `sudo apt-get install libboost-all-dev`
@@ -34,7 +35,7 @@
 > `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`    
 
 This should create /home/pi/smadata/SBFspot.db    
-:warning: If you are upgrading, use Update_340_SQLite.sql    
+:exclamation: If you are upgrading, use Update_340_SQLite.sql    
 > `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/Update_340_SQLite.sql`
 
 As a quick test, you can already execute a simple query:    
@@ -53,24 +54,21 @@ For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg
 Edit the config file:    
 > `sudo nano SBFspot.cfg`
 
-Following configuration options have to be modified – The others can keep their default values.
-•	BTAddress : Bluetooth address of device closest to Raspberry Pi
-•	If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1
-•	IP_Address : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth
-:warning: Make sure to comment out BTaddress when using Speedwire and vice versa
-
-•	Password : Password for user – default is 0000
-•	Plantname : Name for your installation
-•	Latitude and Longitude : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
-•	Timezone : See date_time_zonespec.csv
-•	SQL_Database : Path to SQLite db – default /home/pi/smadata/SBFspot.db
-
-Save the file
+Following configuration options have to be modified – The others can keep their default values.    
+* BTAddress : Bluetooth address of device closest to Raspberry Pi    
+If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1    
+* IP_Address : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
+:exclamation: Make sure to comment out BTaddress when using Speedwire and vice versa    
+* Password : Password for user – default is 0000    
+* Plantname : Name for your installation    
+* Latitude and Longitude : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
+* Timezone : See date_time_zonespec.csv    
+* SQL_Database : Path to SQLite db – default /home/pi/smadata/SBFspot.db    
 
 # ⭐️ _**Testing**_
-/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv
+> `/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv`    
 
-Now we can check if there is something in the db (don’t forget the ‘;’ at the end of each query):
+Now we can check if there is something in the db (don’t forget the ‘;’ at the end of each query):    
 
 > `cd /home/pi/smadata`    
 > `sqlite3 SBFspot.db`    
@@ -83,7 +81,7 @@ Now we can check if there is something in the db (don’t forget the ‘;’ at 
 > `2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0`    
 > `sqlite> .quit`    
 
- Make sure you are in the smadata directory (or provide the fullpath to the db) If not, you will create an empty db
+:exclamation: Make sure you are in the /home/pi/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
 # ⭐️ _**Automation**_
 To collect data, SBFspot should run every 5 minutes from 06:00 till 22:00 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
