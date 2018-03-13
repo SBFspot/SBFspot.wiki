@@ -1,4 +1,5 @@
 ![SQLite](https://user-images.githubusercontent.com/1931158/31098237-3ca0bf60-a7c2-11e7-81b6-4aedc014560e.jpg)
+# **SBFspot with SQLite**
 # ⭐️ _**Installation**_
 
 **Install Bluetooth:**    
@@ -24,7 +25,7 @@
 > `tar -xvf V3.4.0.tar.gz -C SBFspot --strip-components 1`
 
 **Compile SBFspot with SQLite support:**    
-> `cd SBFspot/SBFspot`    
+> `cd ~/SBFspot/SBFspot`    
 > `make sqlite`
 
 **Install SBFspot in /usr/local/bin/sbfspot.3:**   
@@ -108,3 +109,43 @@ To collect data, SBFspot should run every 5 minutes from 06:00 till 22:00 and on
 > `## SBFspot`    
 > `*/5 6-22 * * * /usr/local/bin/sbfspot.3/daydata`    
 > `55 05 * * * /usr/local/bin/sbfspot.3/monthdata`    
+
+# **SBFspotUploadDaemon with SQLite**
+To upload your data to [PVoutput](https://pvoutput.org) you need a (free) account and enable API access in the settings.
+
+# ⭐️ _**Installation**_
+
+**Install Curl:**  
+> `sudo apt-get install libcurl3-dev`
+
+**Compile SBFspotUploadDaemon with SQLite support:**  
+> `cd ~/SBFspot/SBFspotUploadDaemon`  
+> `make sqlite`  
+
+**Install SBFspotUploadDaemon in /usr/local/bin/sbfspot.3:**   
+> `sudo make install_sqlite`
+
+# ⭐️ _**Configuration**_
+For new installations, copy or rename SBFspotUpload.cfg.default to SBFspotUpload.cfg  
+> `cd /usr/local/bin/sbfspot.3`  
+> `sudo cp SBFspotUpload.cfg.default SBFspotUpload.cfg`
+
+**Edit the config file:**  
+> `sudo nano SBFspotUpload.cfg`
+
+Following configuration options have to be modified.    
+* **PVoutput_SID** : Serial number of inverter and PVoutput System ID  
+Example: 200212345:4321  
+If you have 2 or more inverters, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
+Example: 200212345:4321,200223456:4322  
+❗️ Don't use the same System ID for multiple inverters, or data of one inverter will be overwritten each time.  
+* **PVoutput_Key** : Your personal API key  
+* **SQL_Database** : Path to SQLite db – Must be the same as in SBFspot.cfg  
+
+**Make it autostart:**  
+> `sudo nano /etc/rc.local`
+
+Add these lines, just before `exit 0`:
+> `#Start SBFspotUploadDaemon`  
+> `sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon`  
+❗️ Make sure `exit 0` is the last command
