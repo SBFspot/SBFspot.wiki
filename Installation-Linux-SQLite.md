@@ -64,7 +64,7 @@ Following configuration options have to be modified – The others can keep thei
 If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1    
 :exclamation: Make sure to disable `IP_Address` with `#`.  
 * `IP_Address` : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
-:exclamation: Make sure to disable out `BTaddress` with `#`.    
+:exclamation: Make sure to disable `BTaddress` with `#`.    
 * `Password` : Password for user – default is 0000    
 * `Plantname` : Name for your installation    
 * `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
