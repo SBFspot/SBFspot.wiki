@@ -138,7 +138,7 @@ Following configuration options have to be modified.
 Example: 200212345:4321  
 If you have 2 or more inverters, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
 Example: 200212345:4321,200223456:4322  
-❗️ Don't use the same System ID for multiple inverters, or data of one inverter will be overwritten each time.  
+❗️ Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
 * **PVoutput_Key** : Your personal API key  
 * **SQL_Database** : Path to SQLite db – Must be the same as in SBFspot.cfg  
 
