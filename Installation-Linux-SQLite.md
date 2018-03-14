@@ -170,3 +170,40 @@ If all goes well, you should see a logfile in /home/pi/smadata/logs:
  
 A few minutes later, your PVoutput graphs should be updated.
 
+# ⭐️ _**Tweaking**_
+By default, Inverter Temperature (V5) and Uac1 (V6) are uploaded to PVoutput. This can be changed relatively easy by modifying the view used for PVoutput data upload. 
+
+    CREATE VIEW vwPvoData AS
+        SELECT dd.Timestamp,
+            dd.Name,
+            dd.Type,
+            dd.Serial,
+            dd.TotalYield AS V1,
+            dd.Power AS V2,
+            cons.EnergyUsed AS V3,
+            cons.PowerUsed AS V4,
+            spot.Temperature AS V5,
+            spot.Uac1 AS V6,
+            NULL AS V7,
+            NULL AS V8,
+            NULL AS V9,
+            NULL AS V10,
+            NULL AS V11,
+            NULL AS V12,
+            dd.PVoutput
+        FROM vwDayData AS dd
+            LEFT JOIN vwAvgSpotData AS spot
+                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+            LEFT JOIN vwAvgConsumption AS cons
+                ON dd.Timestamp = cons.Nearest5min
+        ORDER BY dd.Timestamp DESC;
+
+Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and we want DC voltage instead of AC. In the example below this is achieved by replacing the data for V5 and V6.
+
+    Spot.Temperature -> NULL
+    Spot.Uac1 -> Spot.Udc1 
+ 
+Since SQLite doesn’t allow us to alter a view, we have to delete it first:  
+> `DROP VIEW IF EXISTS vwPvoData;`
+ 
+(To be continued...)
