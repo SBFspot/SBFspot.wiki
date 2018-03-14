@@ -60,16 +60,16 @@ Edit the config file:
 > `sudo nano SBFspot.cfg`
 
 Following configuration options have to be modified – The others can keep their default values.    
-* **BTAddress** : Bluetooth address of device closest to Raspberry Pi    
+* `BTAddress` : Bluetooth address of device closest to Raspberry Pi    
 If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1    
 :exclamation: Make sure to comment out IP_Address.    
-* **IP_Address** : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
+* `IP_Address` : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
 :exclamation: Make sure to comment out BTaddress.    
-* **Password** : Password for user – default is 0000    
-* **Plantname** : Name for your installation    
-* **Latitude** and **Longitude** : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
-* **Timezone** : See date_time_zonespec.csv    
-* **SQL_Database** : Path to SQLite db – default /home/pi/smadata/SBFspot.db    
+* `Password` : Password for user – default is 0000    
+* `Plantname` : Name for your installation    
+* `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
+* `Timezone` : See date_time_zonespec.csv    
+* `SQL_Database` : Path to SQLite db – default /home/pi/smadata/SBFspot.db    
 
 # ⭐️ _**Testing**_
 > `/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv`    
@@ -138,13 +138,13 @@ For new installations, copy or rename SBFspotUpload.cfg.default to SBFspotUpload
 > `sudo nano SBFspotUpload.cfg`
 
 Following configuration options have to be modified.    
-* **PVoutput_SID** : Serial number of inverter and PVoutput System ID  
-Example: 200212345:4321  
+* `PVoutput_SID` : Serial number of inverter and PVoutput System ID  
+Example: `200212345:4321`  
 If you have 2 or more inverters, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
-Example: 200212345:4321,200223456:4322  
+Example: `200212345:4321,200223456:4322`  
 :exclamation: Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
-* **PVoutput_Key** : Your personal API key  
-* **SQL_Database** : Path to SQLite db – Must be the same as in SBFspot.cfg  
+* `PVoutput_Key` : Your personal API key  
+* `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
 
 **Make it autostart:**  
 > `sudo nano /etc/rc.local`
