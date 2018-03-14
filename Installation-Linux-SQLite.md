@@ -56,7 +56,7 @@ As a quick test, you can already execute a simple query:
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg    
 > `cd /usr/local/bin/sbfspot.3`    
-> `sudo cp SBFspot.cfg.default SBFspot.cfg`
+> `sudo cp SBFspot.default.cfg SBFspot.cfg`
 
 Edit the config file:    
 > `sudo nano SBFspot.cfg`
@@ -134,7 +134,7 @@ To upload your data to [PVoutput](https://pvoutput.org) you need a (free) accoun
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspotUpload.cfg.default to SBFspotUpload.cfg  
 > `cd /usr/local/bin/sbfspot.3`  
-> `sudo cp SBFspotUpload.cfg.default SBFspotUpload.cfg`
+> `sudo cp SBFspotUpload.default.cfg SBFspotUpload.cfg`
 
 **Edit the config file:**  
 > `sudo nano SBFspotUpload.cfg`
