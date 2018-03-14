@@ -4,6 +4,7 @@
 SQLite is used on Android smartphones and in popular software such as Firefox, Google Chrome. It is the preferred choice for use with SBFspot.
 
 # ⭐️ _**Installation**_
+### :exclamation: _This installation manual is intended for SBFspot V3.4.0 and higher_
 
 **Install Bluetooth:**    
 > `sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev`
@@ -141,7 +142,7 @@ Following configuration options have to be modified.
 Example: 200212345:4321  
 If you have 2 or more inverters, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
 Example: 200212345:4321,200223456:4322  
-❗️ Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
+:exclamation: Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
 * **PVoutput_Key** : Your personal API key  
 * **SQL_Database** : Path to SQLite db – Must be the same as in SBFspot.cfg  
 
@@ -151,4 +152,4 @@ Example: 200212345:4321,200223456:4322
 Add these lines, just before `exit 0`:
 > `#Start SBFspotUploadDaemon`  
 > `sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon`  
-❗️ Make sure `exit 0` is the last command
+:exclamation: Make sure `exit 0` is the last command
