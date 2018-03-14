@@ -1,5 +1,8 @@
-![SQLite](https://user-images.githubusercontent.com/1931158/31098237-3ca0bf60-a7c2-11e7-81b6-4aedc014560e.jpg)
+![SQLite](http://sqlite.org/images/sqlite370_banner.gif)
 # **SBFspot with SQLite**
+[SQLite](http://sqlite.org/about.html) is a software library that implements a self-contained, serverless, zeroconfiguration, transactional SQL database engine. SQLite is the most widely deployed SQL database engine in the world. The source code for SQLite is in the public domain.  
+SQLite is used on Android smartphones and in popular software such as Firefox, Google Chrome. It is the preferred choice for use with SBFspot.
+
 # ⭐️ _**Installation**_
 
 **Install Bluetooth:**    
