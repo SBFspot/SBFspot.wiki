@@ -153,5 +153,20 @@ Example: `200212345:4321,200223456:4322`
 
 Add these lines, just before `exit 0`:
 > `#Start SBFspotUploadDaemon`  
-> `sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon`  
+> `sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon`
+
 :exclamation: Make sure `exit 0` is the last command
+
+# ⭐️ _**Testing**_
+**Reboot the Raspberry Pi:**  
+> `sudo reboot now`
+
+If all goes well, you should see a logfile in /home/pi/smadata/logs:  
+> `[23:37:26] INFO: : Starting...`  
+> `[23:37:57] INFO: : Uploading 30 datapoints, starting with 20140611,12:10,13775864,2256 => OK (200)`  
+> `[23:39:36] INFO: : Uploading 30 datapoints, starting with 20140611,14:40,13782249,3432,,,62.94,234.95 => OK (200)`  
+> `[23:41:14] INFO: : Uploading 30 datapoints, starting with 20140611,17:10,13788507,2736,,,60.94,236.69 => OK (200)`  
+> `[23:42:51] INFO: : Uploading 25 datapoints, starting with 20140611,19:40,13793775,1704,,,54.31,237.53 => OK (200)`  
+ 
+A few minutes later, your PVoutput graphs should be updated.
+
