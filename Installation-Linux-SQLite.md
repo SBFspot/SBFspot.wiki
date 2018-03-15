@@ -173,92 +173,102 @@ A few minutes later, your PVoutput graphs should be updated.
 # ⭐️ _**Tweaking**_
 By default, Inverter Temperature (V5) and Uac1 (V6) are uploaded to PVoutput. This can be changed relatively easy by modifying the view used for PVoutput data upload. 
 
-    CREATE VIEW vwPvoData AS
-        SELECT dd.Timestamp,
-            dd.Name,
-            dd.Type,
-            dd.Serial,
-            dd.TotalYield AS V1,
-            dd.Power AS V2,
-            cons.EnergyUsed AS V3,
-            cons.PowerUsed AS V4,
-            spot.Temperature AS V5,
-            spot.Uac1 AS V6,
-            NULL AS V7,
-            NULL AS V8,
-            NULL AS V9,
-            NULL AS V10,
-            NULL AS V11,
-            NULL AS V12,
-            dd.PVoutput
-        FROM vwDayData AS dd
-            LEFT JOIN vwAvgSpotData AS spot
-                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-            LEFT JOIN vwAvgConsumption AS cons
-                ON dd.Timestamp = cons.Nearest5min
-        ORDER BY dd.Timestamp DESC;
-
+```SQL
+CREATE VIEW vwPvoData AS
+    SELECT dd.Timestamp,
+        dd.Name,
+        dd.Type,
+        dd.Serial,
+        dd.TotalYield AS V1,
+        dd.Power AS V2,
+        cons.EnergyUsed AS V3,
+        cons.PowerUsed AS V4,
+        spot.Temperature AS V5,
+        spot.Uac1 AS V6,
+        NULL AS V7,
+        NULL AS V8,
+        NULL AS V9,
+        NULL AS V10,
+        NULL AS V11,
+        NULL AS V12,
+        dd.PVoutput
+    FROM vwDayData AS dd
+        LEFT JOIN vwAvgSpotData AS spot
+            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+        LEFT JOIN vwAvgConsumption AS cons
+            ON dd.Timestamp = cons.Nearest5min
+    ORDER BY dd.Timestamp DESC;
+```
 Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and we want DC voltage instead of AC. In the example below this is achieved by replacing the data for V5 and V6.
 
 > `cd /home/pi/smadata`  
 > `sqlite3 SBFspot`
  
 Since SQLite doesn’t allow us to alter a view, we have to delete it first:  
-> `DROP VIEW IF EXISTS vwPvoData;`
-
+```SQL
+DROP VIEW IF EXISTS vwPvoData;
+```
 Then, recreate the view with the changes:
 
-    CREATE VIEW vwPvoData AS
-        SELECT dd.Timestamp,
-            dd.Name,
-            dd.Type,
-            dd.Serial,
-            dd.TotalYield AS V1,
-            dd.Power AS V2,
-            cons.EnergyUsed AS V3,
-            cons.PowerUsed AS V4,
-            NULL AS V5,      -- Don't upload internal inverter temperature 
-            spot.Udc1 AS V6, -- DC Voltage String 1 instead of AC mains
-            NULL AS V7,
-            NULL AS V8,
-            NULL AS V9,
-            NULL AS V10,
-            NULL AS V11,
-            NULL AS V12,
-            dd.PVoutput
-        FROM vwDayData AS dd
-            LEFT JOIN vwAvgSpotData AS spot
-                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-            LEFT JOIN vwAvgConsumption AS cons
-                ON dd.Timestamp = cons.Nearest5min 
-        ORDER BY dd.Timestamp DESC; 
- 
+```SQL
+CREATE VIEW vwPvoData AS
+    SELECT dd.Timestamp,
+        dd.Name,
+        dd.Type,
+        dd.Serial,
+        dd.TotalYield AS V1,
+        dd.Power AS V2,
+        cons.EnergyUsed AS V3,
+        cons.PowerUsed AS V4,
+        NULL AS V5,      -- Don't upload internal inverter temperature 
+        spot.Udc1 AS V6, -- DC Voltage String 1 instead of AC mains
+        NULL AS V7,
+        NULL AS V8,
+        NULL AS V9,
+        NULL AS V10,
+        NULL AS V11,
+        NULL AS V12,
+        dd.PVoutput
+    FROM vwDayData AS dd
+        LEFT JOIN vwAvgSpotData AS spot
+            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+        LEFT JOIN vwAvgConsumption AS cons
+            ON dd.Timestamp = cons.Nearest5min 
+    ORDER BY dd.Timestamp DESC; 
+ ```
 :exclamation: You can only change the V5..V12 parameters. V1..V4 are fixed. Also, make sure all V1..V12 are present.
 
-When in PVoutput donation mode, you can make use of V7..V12
+When in [PVoutput donation mode](https://pvoutput.org/help.html#donations), you can make use of V7..V12 (BTW, I'm not affiliated with PVoutput)
+
 The next example shows the query to upload Udc1(V7), Udc2(V8), Pdc1(V9) and Pdc2(V10)
 
-    CREATE VIEW vwPvoData AS
-        SELECT dd.Timestamp,
-            dd.Name,
-            dd.Type,
-            dd.Serial,
-            dd.TotalYield AS V1,
-            dd.Power AS V2,
-            cons.EnergyUsed AS V3,
-            cons.PowerUsed AS V4,
-            NULL AS V5,
-            spot.Uac1 AS V6,
-            spot.Udc1 AS V7,  -- DC Voltage String 1
-            spot.Udc2 AS V8,  -- DC Voltage String 2
-            spot.Pdc1 AS V9,  -- DC Power String 1
-            spot.Pdc2 AS V10, -- DC Power String 2
-            NULL AS V11,
-            NULL AS V12,
-            dd.PVoutput
-        FROM vwDayData AS dd
-            LEFT JOIN vwAvgSpotData AS spot
-                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-            LEFT JOIN vwAvgConsumption AS cons
-                ON dd.Timestamp = cons.Nearest5min 
-        ORDER BY dd.Timestamp DESC; 
+```SQL
+CREATE VIEW vwPvoData AS
+    SELECT dd.Timestamp,
+        dd.Name,
+        dd.Type,
+        dd.Serial,
+        dd.TotalYield AS V1,
+        dd.Power AS V2,
+        cons.EnergyUsed AS V3,
+        cons.PowerUsed AS V4,
+        NULL AS V5,
+        spot.Uac1 AS V6,
+        spot.Udc1 AS V7,  -- DC Voltage String 1
+        spot.Udc2 AS V8,  -- DC Voltage String 2
+        spot.Pdc1 AS V9,  -- DC Power String 1
+        spot.Pdc2 AS V10, -- DC Power String 2
+        NULL AS V11,
+        NULL AS V12,
+        dd.PVoutput
+    FROM vwDayData AS dd
+        LEFT JOIN vwAvgSpotData AS spot
+            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+        LEFT JOIN vwAvgConsumption AS cons
+            ON dd.Timestamp = cons.Nearest5min 
+    ORDER BY dd.Timestamp DESC; 
+```
+
+### See also:
+[HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
+[PVoutput User Community](https://forum.pvoutput.org/)
