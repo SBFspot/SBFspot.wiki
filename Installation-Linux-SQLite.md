@@ -46,29 +46,32 @@ sudo make install_sqlite
 # ⭐️ _**Database setup**_    
 ```
 cd /home/pi/smadata`
+sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql
 ```
-> `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`    
-
 This should create /home/pi/smadata/SBFspot.db    
-:exclamation: If you are upgrading, use Update_340_SQLite.sql    
-> `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/Update_340_SQLite.sql`
-
-As a quick test, you can already execute a simple query:    
-> `sqlite3 SBFspot.db`    
-> `SQLite version 3.16.2 2017-01-06 16:32:41`    
-> `Enter ".help" for usage hints.`    
-> `sqlite> select * from config;`    
-> `SchemaVersion|1`    
-> `sqlite>.quit`    
-
+:exclamation: If you are upgrading, use `Update_340_SQLite.sql`
+```
+sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/Update_340_SQLite.sql
+```
+As a quick test, you can already execute a simple query:
+```
+sqlite3 SBFspot.db
+SQLite version 3.16.2 2017-01-06 16:32:41
+Enter ".help" for usage hints.
+sqlite> select * from config;
+SchemaVersion|1
+sqlite>.quit
+```
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg    
-> `cd /usr/local/bin/sbfspot.3`    
-> `sudo cp SBFspot.default.cfg SBFspot.cfg`
-
+```
+cd /usr/local/bin/sbfspot.3
+sudo cp SBFspot.default.cfg SBFspot.cfg
+```
 Edit the config file:    
-> `sudo nano SBFspot.cfg`
-
+```
+sudo nano SBFspot.cfg
+```
 Following configuration options have to be modified – The others can keep their default values.    
 * `BTAddress` : Bluetooth address of device closest to Raspberry Pi    
 If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option `MIS_Enabled=1`    
@@ -82,71 +85,76 @@ If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Co
 * `SQL_Database` : Path to SQLite database – default `/home/pi/smadata/SBFspot.db`    
 
 # ⭐️ _**Testing**_
-> `/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv`    
-
+```
+/usr/local/bin/sbfspot.3/SBFspot -v -finq -nocsv
+```
 Now we can check if there is something in the db (don’t forget the ‘;’ at the end of each query):    
-
-> `cd /home/pi/smadata`    
-> `sqlite3 SBFspot.db`    
-> `SQLite version 3.7.13 2012-06-11 02:05:22`    
-> `Enter ".help" for instructions`    
-> `Enter SQL statements terminated with a ";"`    
-> `sqlite> select * from vwspotdata;`    
-> `2014-08-26 10:32:08|2014-08-26 10:30:00|SB4000TL|SB 4000TL-20|`   
-> `2100276197|127|56|0.37|0.339|345.3|166.73|178|0|0|0.769|0.0|0.0|`    
-> `232.98|0.0|0.0|183|178|0.0|332|14969473|49.96|15967.7|15502.0|64.7059|OK|Closed|36.84`    
-> `sqlite> select * from inverters;`    
-> `2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0`    
-> `sqlite> .quit`    
-
+```
+cd /home/pi/smadata
+sqlite3 SBFspot.db
+SQLite version 3.7.13 2012-06-11 02:05:22
+Enter ".help" for instructions
+Enter SQL statements terminated with a ";"
+sqlite> select * from vwspotdata;
+2014-08-26 10:32:08|2014-08-26 10:30:00|SB4000TL|SB 4000TL-20|2100276197|127|56|0.37|0.339|345.3|166.73|178|0|0|0.769|0.0|0.0|232.98|0.0|0.0|183|178|0.0|332|14969473|49.96|15967.7|15502.0|64.7059|OK|Closed|36.84
+sqlite> select * from inverters;
+2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0
+sqlite> .quit
+```
 :exclamation: Make sure you are in the /home/pi/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
 # ⭐️ _**Automation**_
 To collect data, SBFspot should run every 5 minutes from 06:00 till 22:00 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
-> `sudo nano /usr/local/bin/sbfspot.3/daydata`    
+```Shell
+sudo nano /usr/local/bin/sbfspot.3/daydata
 
-> `#!/bin/bash`    
-> `#`    
-> `log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m%d').log`    
-> `/usr/local/bin/sbfspot.3/SBFspot -v -ad1 -am0 -ae0 >>$log`    
+#!/bin/bash
+#
+log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m%d').log
+/usr/local/bin/sbfspot.3/SBFspot -v -ad1 -am0 -ae0 >>$log
 
+sudo nano /usr/local/bin/sbfspot.3/monthdata
 
-> `sudo nano /usr/local/bin/sbfspot.3/monthdata`    
+#!/bin/bash
+#
+log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m').log
+/usr/local/bin/sbfspot.3/SBFspot -v -sp0 -ad0 -am1 -ae1 -finq >>$log
 
-> `#!/bin/bash`    
-> `#`    
-> `log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m').log`    
-> `/usr/local/bin/sbfspot.3/SBFspot -v -sp0 -ad0 -am1 -ae1 -finq >>$log`    
+crontab -e
 
-> `crontab -e`    
-
-> `## SBFspot`    
-> `*/5 6-22 * * * /usr/local/bin/sbfspot.3/daydata`    
-> `55 05 * * * /usr/local/bin/sbfspot.3/monthdata`    
-
+## SBFspot
+*/5 6-22 * * * /usr/local/bin/sbfspot.3/daydata
+55 05 * * * /usr/local/bin/sbfspot.3/monthdata
+```
 # **SBFspotUploadDaemon with SQLite**
 To upload your data to [PVoutput](https://pvoutput.org) you need a (free) account and enable API access in the settings.
 
 # ⭐️ _**Installation**_
 
 **Install Curl:**  
-> `sudo apt-get install libcurl3-dev`
-
+```
+sudo apt-get install libcurl3-dev
+```
 **Compile SBFspotUploadDaemon with SQLite support:**  
-> `cd ~/SBFspot/SBFspotUploadDaemon`  
-> `make sqlite`  
-
+```
+cd ~/SBFspot/SBFspotUploadDaemon
+make sqlite
+```
 **Install SBFspotUploadDaemon in /usr/local/bin/sbfspot.3:**   
-> `sudo make install_sqlite`
-
+```
+sudo make install_sqlite
+```
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspotUpload.cfg.default to SBFspotUpload.cfg  
-> `cd /usr/local/bin/sbfspot.3`  
-> `sudo cp SBFspotUpload.default.cfg SBFspotUpload.cfg`
+```
+cd /usr/local/bin/sbfspot.3
+sudo cp SBFspotUpload.default.cfg SBFspotUpload.cfg
+```
 
 **Edit the config file:**  
-> `sudo nano SBFspotUpload.cfg`
-
+```
+sudo nano SBFspotUpload.cfg
+```
 Following configuration options have to be modified.    
 * `PVoutput_SID` : Serial number of inverter and PVoutput System ID  
 Example: `200212345:4321`  
@@ -157,25 +165,29 @@ Example: `200212345:4321,200223456:4322`
 * `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
 
 **Make it autostart:**  
-> `sudo nano /etc/rc.local`
-
+```
+sudo nano /etc/rc.local
+```
 Add these lines, just before `exit 0`:
-> `#Start SBFspotUploadDaemon`  
-> `sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon`
-
+```
+#Start SBFspotUploadDaemon
+sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon
+```
 :exclamation: Make sure `exit 0` is the last command
 
 # ⭐️ _**Testing**_
 **Reboot the Raspberry Pi:**  
-> `sudo reboot now`
-
+```
+sudo reboot now
+```
 If all goes well, you should see a logfile in /home/pi/smadata/logs:  
-> `[23:37:26] INFO: : Starting...`  
-> `[23:37:57] INFO: : Uploading 30 datapoints, starting with 20140611,12:10,13775864,2256 => OK (200)`  
-> `[23:39:36] INFO: : Uploading 30 datapoints, starting with 20140611,14:40,13782249,3432,,,62.94,234.95 => OK (200)`  
-> `[23:41:14] INFO: : Uploading 30 datapoints, starting with 20140611,17:10,13788507,2736,,,60.94,236.69 => OK (200)`  
-> `[23:42:51] INFO: : Uploading 25 datapoints, starting with 20140611,19:40,13793775,1704,,,54.31,237.53 => OK (200)`  
- 
+```
+[23:37:26] INFO: : Starting...
+[23:37:57] INFO: : Uploading 30 datapoints, starting with 20140611,12:10,13775864,2256 => OK (200)
+[23:39:36] INFO: : Uploading 30 datapoints, starting with 20140611,14:40,13782249,3432,,,62.94,234.95 => OK (200)
+[23:41:14] INFO: : Uploading 30 datapoints, starting with 20140611,17:10,13788507,2736,,,60.94,236.69 => OK (200)
+[23:42:51] INFO: : Uploading 25 datapoints, starting with 20140611,19:40,13793775,1704,,,54.31,237.53 => OK (200)
+```
 A few minutes later, your PVoutput graphs should be updated.
 
 # ⭐️ _**Tweaking**_
@@ -201,17 +213,15 @@ CREATE VIEW vwPvoData AS
         NULL AS V12,
         dd.PVoutput
     FROM vwDayData AS dd
-        LEFT JOIN vwAvgSpotData AS spot
-            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-        LEFT JOIN vwAvgConsumption AS cons
-            ON dd.Timestamp = cons.Nearest5min
+    LEFT JOIN vwAvgSpotData AS spot ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+    LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min
     ORDER BY dd.Timestamp DESC;
 ```
 Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and we want DC voltage instead of AC. In the example below this is achieved by replacing the data for V5 and V6.
-
-> `cd /home/pi/smadata`  
-> `sqlite3 SBFspot`
- 
+```
+cd /home/pi/smadata
+sqlite3 SBFspot
+```
 Since SQLite doesn’t allow us to alter a view, we have to delete it first:  
 ```SQL
 DROP VIEW IF EXISTS vwPvoData;
@@ -238,10 +248,8 @@ CREATE VIEW vwPvoData AS
         NULL AS V12,
         dd.PVoutput
     FROM vwDayData AS dd
-        LEFT JOIN vwAvgSpotData AS spot
-            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-        LEFT JOIN vwAvgConsumption AS cons
-            ON dd.Timestamp = cons.Nearest5min 
+    LEFT JOIN vwAvgSpotData AS spot ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+    LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
  ```
 :exclamation: You can only change the V5..V12 parameters. V1..V4 are fixed. Also, make sure all V1..V12 are present.
@@ -270,10 +278,8 @@ CREATE VIEW vwPvoData AS
         NULL AS V12,
         dd.PVoutput
     FROM vwDayData AS dd
-        LEFT JOIN vwAvgSpotData AS spot
-            ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
-        LEFT JOIN vwAvgConsumption AS cons
-            ON dd.Timestamp = cons.Nearest5min 
+    LEFT JOIN vwAvgSpotData AS spot ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+    LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
 ```
 
