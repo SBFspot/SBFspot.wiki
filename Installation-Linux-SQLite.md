@@ -63,9 +63,9 @@ Edit the config file:
 
 Following configuration options have to be modified – The others can keep their default values.    
 * `BTAddress` : Bluetooth address of device closest to Raspberry Pi    
-If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option MIS_Enabled=1    
+If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option `MIS_Enabled=1`    
 :exclamation: Make sure to disable `IP_Address` with `#`.  
-* `IP_Address` : Fixed IP address for Speedwire connected devices. MIS_Enabled is only used for Bluetooth    
+* `IP_Address` : Fixed IP address for Speedwire connected devices. `MIS_Enabled` is only used for Bluetooth    
 :exclamation: Make sure to disable `BTaddress` with `#`.    
 * `Password` : Password for user – default is 0000    
 * `Plantname` : Name for your installation    
@@ -200,10 +200,65 @@ By default, Inverter Temperature (V5) and Uac1 (V6) are uploaded to PVoutput. Th
 
 Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and we want DC voltage instead of AC. In the example below this is achieved by replacing the data for V5 and V6.
 
-    Spot.Temperature -> NULL
-    Spot.Uac1 -> Spot.Udc1 
+> `cd /home/pi/smadata`  
+> `sqlite3 SBFspot`
  
 Since SQLite doesn’t allow us to alter a view, we have to delete it first:  
 > `DROP VIEW IF EXISTS vwPvoData;`
+
+Then, recreate the view with the changes:
+
+    CREATE VIEW vwPvoData AS
+        SELECT dd.Timestamp,
+            dd.Name,
+            dd.Type,
+            dd.Serial,
+            dd.TotalYield AS V1,
+            dd.Power AS V2,
+            cons.EnergyUsed AS V3,
+            cons.PowerUsed AS V4,
+            NULL AS V5,      -- Don't upload internal inverter temperature 
+            spot.Udc1 AS V6, -- DC Voltage String 1 instead of AC mains
+            NULL AS V7,
+            NULL AS V8,
+            NULL AS V9,
+            NULL AS V10,
+            NULL AS V11,
+            NULL AS V12,
+            dd.PVoutput
+        FROM vwDayData AS dd
+            LEFT JOIN vwAvgSpotData AS spot
+                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+            LEFT JOIN vwAvgConsumption AS cons
+                ON dd.Timestamp = cons.Nearest5min 
+        ORDER BY dd.Timestamp DESC; 
  
-(To be continued...)
+:exclamation: You can only change the V5..V12 parameters. V1..V4 are fixed. Also, make sure all V1..V12 are present.
+
+When in PVoutput donation mode, you can make use of V7..V12
+The next example shows the query to upload Udc1(V7), Udc2(V8), Pdc1(V9) and Pdc2(V10)
+
+    CREATE VIEW vwPvoData AS
+        SELECT dd.Timestamp,
+            dd.Name,
+            dd.Type,
+            dd.Serial,
+            dd.TotalYield AS V1,
+            dd.Power AS V2,
+            cons.EnergyUsed AS V3,
+            cons.PowerUsed AS V4,
+            NULL AS V5,
+            spot.Uac1 AS V6,
+            spot.Udc1 AS V7,  -- DC Voltage String 1
+            spot.Udc2 AS V8,  -- DC Voltage String 2
+            spot.Pdc1 AS V9,  -- DC Power String 1
+            spot.Pdc2 AS V10, -- DC Power String 2
+            NULL AS V11,
+            NULL AS V12,
+            dd.PVoutput
+        FROM vwDayData AS dd
+            LEFT JOIN vwAvgSpotData AS spot
+                ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
+            LEFT JOIN vwAvgConsumption AS cons
+                ON dd.Timestamp = cons.Nearest5min 
+        ORDER BY dd.Timestamp DESC; 
