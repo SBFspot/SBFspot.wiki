@@ -8,37 +8,45 @@ SQLite is used on Android smartphones and in popular software such as Firefox, G
 # ⭐️ _**Installation**_
 ### :exclamation: _This installation manual is intended for SBFspot V3.4.0 and higher_
 
-**Install Bluetooth:**    
-> `sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev`
-
-:exclamation: When using Speedwire, you need to install bluetooth stuff. There is currently no other option.
-
-**Install boost:**    
-> `sudo apt-get install libboost-all-dev`
-
-**Install SQLite:**    
-> `sudo apt-get install sqlite3 libsqlite3-dev`
-
-**Create directories:**    
-> `cd /home/pi`    
-> `mkdir smadata`    
-> `mkdir smadata/logs`    
-
+**Install Bluetooth (required, even with Speedwire):**    
+```
+sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev
+```
+**Install boost:**
+```
+sudo apt-get install libboost-all-dev
+```
+**Install SQLite:**
+```
+sudo apt-get install sqlite3 libsqlite3-dev
+```
+**Create directories:**
+```
+cd /home/pi
+mkdir smadata
+mkdir smadata/logs
+```
 **Download sourcecode to your Raspberry Pi:**    
-> `wget –N https://github.com/SBFspot/SBFspot/archive/V3.4.0.tar.gz`
-
+```
+wget –N https://github.com/SBFspot/SBFspot/archive/V3.4.0.tar.gz
+```
 **Untar the sourcecode:**    
-> `tar -xvf V3.4.0.tar.gz -C SBFspot --strip-components 1`
-
-**Compile SBFspot with SQLite support:**    
-> `cd ~/SBFspot/SBFspot`    
-> `make sqlite`
-
+```
+tar -xvf V3.4.0.tar.gz -C SBFspot --strip-components 1
+```
+**Compile SBFspot with SQLite support:**
+```
+cd ~/SBFspot/SBFspot
+make sqlite
+```
 **Install SBFspot in /usr/local/bin/sbfspot.3:**   
-> `sudo make install_sqlite`
-
+```
+sudo make install_sqlite
+```
 # ⭐️ _**Database setup**_    
-> `cd /home/pi/smadata`    
+```
+cd /home/pi/smadata`
+```
 > `sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql`    
 
 This should create /home/pi/smadata/SBFspot.db    
