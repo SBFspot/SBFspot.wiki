@@ -1,7 +1,7 @@
 ![SBFspot logo](https://user-images.githubusercontent.com/1931158/30831762-006ec650-a249-11e7-86e3-13d01b36dd5d.jpg)
 ***
 # **Documentation**
-❗️ Documentation in not up-to-date for pre-release V3.4 - I'm working on a new wiki
+❗️ Documentation is not up-to-date for pre-release V3.4 - I'm working on a new wiki
 
 [SBFspot V3 Quick Reference Linux EN 1.0](https://github.com/SBFspot/SBFspot/files/1696796/SBFspot.V3.Quick.Reference.Linux.EN.1.0.pdf)
 
