@@ -8,7 +8,7 @@
 * Issue [#173](https://github.com/SBFspot/SBFspot/issues/173) (CP169): fixed path "date_time_zonespec.csv"
 * Issue [#174](https://github.com/SBFspot/SBFspot/issues/174) (CP170): Not completely silent with -q
 * Issue [#177](https://github.com/SBFspot/SBFspot/issues/177) (CP173): MySQL EToday and ETotal as integer
-* Issue [#183](https://github.com/SBFspot/SBFspot/issues/183) (CP179): Not identying new SMA SB 3.6-1 40-AV
+* Issue [#183](https://github.com/SBFspot/SBFspot/issues/183) (CP179): Not identifying new SMA SB 3.6-1 40-AV
 * Issue [#184](https://github.com/SBFspot/SBFspot/issues/184) (CP180): Unknown Inverter Type
 * Issue [#185](https://github.com/SBFspot/SBFspot/issues/185) (CP181): Tool goes to broadcast and search inverter when 10.1.1.1-9 IPs used
 * Issue [#186](https://github.com/SBFspot/SBFspot/issues/186) (CP182): New Sunny Boy inverters are unknown
