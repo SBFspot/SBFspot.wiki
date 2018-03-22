@@ -74,10 +74,10 @@ sudo nano SBFspot.cfg
 ```
 Following configuration options have to be modified – The others can keep their default values.    
 * `BTAddress` : Bluetooth address of device closest to Raspberry Pi    
-If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Config option `MIS_Enabled=1`    
-:exclamation: Make sure to disable `IP_Address` with `#`.  
-* `IP_Address` : Fixed IP address for Speedwire connected devices. `MIS_Enabled` is only used for Bluetooth    
-:exclamation: Make sure to disable `BTaddress` with `#`.    
+If you have more than one inverter, each inverter should have the same NetID > 1 and Config option `MIS_Enabled=1`    
+:exclamation: Make sure to disable `IP_Address` with `#` in front.  
+* `IP_Address` : Fixed IP address for Speedwire connected devices. If you have more than one inverter, enter the comma separated IP-addresses. `MIS_Enabled` is only used for Bluetooth    
+:exclamation: Make sure to disable `BTaddress` with `#` in front.    
 * `Password` : Password for user – default is 0000    
 * `Plantname` : Name for your installation    
 * `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
@@ -166,7 +166,7 @@ sudo nano SBFspotUpload.cfg
 Following configuration options have to be modified.    
 * `PVoutput_SID` : Serial number of inverter and PVoutput System ID  
 Example: `200212345:4321`  
-If you have 2 or more inverters, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
+If you have more than one inverter, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
 Example: `200212345:4321,200223456:4322`  
 :exclamation: Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
 * `PVoutput_Key` : Your personal API key  
@@ -289,6 +289,24 @@ CREATE VIEW vwPvoData AS
     LEFT JOIN vwAvgSpotData AS spot ON dd.Serial = spot.Serial AND dd.Timestamp = spot.Nearest5min
     LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
+```
+
+# ⭐️ _**Remarks**_
+In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change Bluetooth address or IP-address and the `plantname` in each config and run SBFspot for every inverter.
+
+```
+#SB4000.cfg
+BT_address=80:ab:cd:ef:00:01
+PlantName=SB4000
+
+#SB3600.cfg
+BT_address=80:ab:cd:ef:00:02
+PlantName=SB3600
+```
+Run SBFspot for every inverter with -cfg argument
+```
+SBFspot -v -cfgSB4000.cfg
+SBFspot -v -cfgSB3600.cfg
 ```
 
 ### See also:
