@@ -105,21 +105,29 @@ sqlite> .quit
 
 # ⭐️ _**Automation**_
 To collect data, SBFspot should run every 5 minutes from 06:00 till 22:00 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
-```Shell
-sudo nano /usr/local/bin/sbfspot.3/daydata
+```
+cd /usr/local/bin/sbfspot.3
+sudo nano daydata
 
 #!/bin/bash
 #
 log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m%d').log
 /usr/local/bin/sbfspot.3/SBFspot -v -ad1 -am0 -ae0 >>$log
 
-sudo nano /usr/local/bin/sbfspot.3/monthdata
+sudo nano monthdata
 
 #!/bin/bash
 #
 log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m').log
 /usr/local/bin/sbfspot.3/SBFspot -v -sp0 -ad0 -am1 -ae1 -finq >>$log
-
+```
+Make scripts executable:
+```
+sudo chmod 755 daydata
+sudo chmod 755 monthdata
+```
+Create cron jobs:
+```
 crontab -e
 
 ## SBFspot
@@ -217,7 +225,7 @@ CREATE VIEW vwPvoData AS
     LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min
     ORDER BY dd.Timestamp DESC;
 ```
-Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and we want DC voltage instead of AC. In the example below this is achieved by replacing the data for V5 and V6.
+Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and DC voltage instead of AC. In the example below this is achieved by replacing the data for `V5` and `V6`.
 ```
 cd /home/pi/smadata
 sqlite3 SBFspot
@@ -252,11 +260,11 @@ CREATE VIEW vwPvoData AS
     LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
  ```
-:exclamation: You can only change the V5..V12 parameters. V1..V4 are fixed. Also, make sure all V1..V12 are present.
+:exclamation: You can only change the `V5..V12` parameters. `V1..V4` are fixed. Also, make sure all `V1..V12` are present.
 
-When in [PVoutput donation mode](https://pvoutput.org/help.html#donations), you can make use of V7..V12 (BTW, I'm not affiliated with PVoutput)
+When in [PVoutput donation mode](https://pvoutput.org/help.html#donations), you can make use of `V7..V12` (BTW, I'm not affiliated with PVoutput)
 
-The next example shows the query to upload Udc1(V7), Udc2(V8), Pdc1(V9) and Pdc2(V10)
+The next example shows the query to upload `Udc1(V7), Udc2(V8), Pdc1(V9)` and `Pdc2(V10)`
 
 ```SQL
 CREATE VIEW vwPvoData AS
@@ -285,4 +293,5 @@ CREATE VIEW vwPvoData AS
 
 ### See also:
 [HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
-[PVoutput User Community](https://forum.pvoutput.org/)
+[PVoutput User Community](https://forum.pvoutput.org/)    
+[Zonstraal Forum (Dutch)](https://www.zonstraal.be/forum/)    
