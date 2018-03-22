@@ -81,7 +81,7 @@ If you have 2 or more BT inverters, each inverter should have a NetID > 1 and Co
 * `Password` : Password for user – default is 0000    
 * `Plantname` : Name for your installation    
 * `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
-* `Timezone` : See `date_time_zonespec.csv`    
+* `Timezone` : See `date_time_zonespec.csv` for a valid timezone or type `cat /etc/timezone`    
 * `SQL_Database` : Path to SQLite database – default `/home/pi/smadata/SBFspot.db`    
 
 # ⭐️ _**Testing**_
