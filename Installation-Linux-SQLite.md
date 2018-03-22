@@ -292,7 +292,7 @@ CREATE VIEW vwPvoData AS
 ```
 
 # ⭐️ _**Remarks**_
-In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change Bluetooth address or IP-address and the `plantname` in each config and run SBFspot for every inverter.
+In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change `BTAddress` or `IP_Address` and the `plantname` in each config and run SBFspot for every inverter.
 
 ```
 #SB4000.cfg
