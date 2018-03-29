@@ -24,7 +24,7 @@ sudo apt-get install sqlite3 libsqlite3-dev
 ```
 cd /home/pi
 mkdir smadata
-mkdir smadata/logs
+sudo mkdir /var/log/sbfspot.3
 ```
 **Download sourcecode to your Raspberry Pi:**    
 ```
@@ -129,6 +129,9 @@ sudo chmod 755 monthdata
 Create cron jobs:
 ```
 crontab -e
+
+## Avoid "No MTA installed, discarding output" syslog messages
+MAILTO=""
 
 ## SBFspot
 */5 6-22 * * * /usr/local/bin/sbfspot.3/daydata
