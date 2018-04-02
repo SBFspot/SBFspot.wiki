@@ -25,6 +25,7 @@ sudo apt-get install sqlite3 libsqlite3-dev
 cd /home/pi
 mkdir smadata
 sudo mkdir /var/log/sbfspot.3
+sudo chown -R pi:pi /var/log/sbfspot.3
 ```
 **Download sourcecode to your Raspberry Pi:**    
 ```
@@ -174,6 +175,7 @@ Example: `200212345:4321,200223456:4322`
 :exclamation: Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
 * `PVoutput_Key` : Your personal API key  
 * `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
+* `LogDir` : Path for logfiles `/var/log/sbfspot.3`
 
 **Make it autostart:**  
 ```
