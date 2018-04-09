@@ -28,6 +28,7 @@ sudo apt-get install sqlite3 libsqlite3-dev
 ```
 cd /home/pi
 mkdir smadata
+mkdir SBFspot
 sudo mkdir /var/log/sbfspot.3
 sudo chown -R pi:pi /var/log/sbfspot.3
 ```
