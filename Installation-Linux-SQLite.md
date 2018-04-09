@@ -17,6 +17,11 @@ sudo apt-get update
 sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev
 ```
 **Install boost:**
+* Required libraries only (Recommended):
+```
+sudo apt-get libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
+```
+* Complete build system:
 ```
 sudo apt-get install libboost-all-dev
 ```
