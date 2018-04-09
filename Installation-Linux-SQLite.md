@@ -56,7 +56,7 @@ sudo make install_sqlite
 ```
 # ⭐️ _**Database setup**_    
 ```
-cd /home/pi/smadata`
+cd /home/pi/smadata
 sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql
 ```
 This should create /home/pi/smadata/SBFspot.db    
