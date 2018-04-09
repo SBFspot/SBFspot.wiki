@@ -8,6 +8,10 @@ SQLite is used on Android smartphones and in popular software such as Firefox, G
 # ⭐️ _**Installation**_
 ### :exclamation: _This installation manual is intended for SBFspot V3.4.0 and higher_
 
+**Update package lists:**  
+```
+sudo apt-get update
+```
 **Install Bluetooth (required, even with Speedwire):**    
 ```
 sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev
