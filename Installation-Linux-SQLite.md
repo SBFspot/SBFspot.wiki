@@ -84,7 +84,7 @@ Edit the config file:
 sudo nano SBFspot.cfg
 ```
 Following configuration options have to be modified – The others can keep their default values.    
-* `BTAddress` : Bluetooth address of device closest to Raspberry Pi    
+* `BTAddress` : Bluetooth address of device closest to Raspberry Pi (Use `hcitool scan` to find it)    
 If you have more than one inverter, each inverter should have the same NetID > 1 and Config option `MIS_Enabled=1`    
 :exclamation: Make sure to disable `IP_Address` with `#` in front.  
 * `IP_Address` : Fixed IP address for Speedwire connected devices. If you have more than one inverter, enter the comma separated IP-addresses. `MIS_Enabled` is only used for Bluetooth    
