@@ -134,8 +134,8 @@ log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m').log
 ```
 Make scripts executable:
 ```
-sudo chmod 755 daydata
-sudo chmod 755 monthdata
+sudo chmod +x daydata
+sudo chmod +x monthdata
 ```
 Create cron jobs:
 ```
