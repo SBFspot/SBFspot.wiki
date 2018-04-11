@@ -79,7 +79,7 @@ For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg
 cd /usr/local/bin/sbfspot.3
 sudo cp SBFspot.default.cfg SBFspot.cfg
 ```
-Edit the config file:    
+**Edit the config file:**    
 ```
 sudo nano SBFspot.cfg
 ```
@@ -132,12 +132,12 @@ sudo nano monthdata
 log=/var/log/sbfspot.3/MyPlant_$(date '+%Y%m').log
 /usr/local/bin/sbfspot.3/SBFspot -v -sp0 -ad0 -am1 -ae1 -finq >>$log
 ```
-Make scripts executable:
+**Make scripts executable:**
 ```
 sudo chmod +x daydata
 sudo chmod +x monthdata
 ```
-Create cron jobs:
+**Create cron jobs:**
 ```
 crontab -e
 
@@ -187,22 +187,51 @@ Example: `200212345:4321,200223456:4322`
 * `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
 * `LogDir` : Path for logfiles `/var/log/sbfspot.3`
 
-**Make it autostart:**  
+**Make it autostart after reboot:**  
+Create a `service` file:
 ```
-sudo nano /etc/rc.local
+sudo nano /usr/local/bin/sbfspot.3/SBFspotUpload.service
 ```
-Add these lines, just before `exit 0`:
+**Add these lines:**
 ```
-#Start SBFspotUploadDaemon
-sudo /usr/local/bin/sbfspot.3/SBFspotUploadDaemon
-```
-:exclamation: Make sure `exit 0` is the last command
+[Unit]
+Description=SBFspot Upload Daemon
+After=network.target
 
+[Service]
+User=root
+Type=forking
+TimeoutStopSec=60
+ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null
+PIDFile=/run/sbfspotupload.pid
+Restart=on-failure
+RestartSec=60
+SuccessExitStatus=SIGKILL
+
+[Install]
+WantedBy=default.target
+```
+**Enable & start the service:**
+```
+sudo systemctl enable /usr/local/bin/sbfspot.3/SBFspotUpload.service
+sudo systemctl start SBFspotUpload
+```
+**Check status:**
+```
+sudo systemctl status SBFspotUpload
+
+● SBFspotUpload.service - SBFspot Upload Daemon
+   Loaded: loaded (/usr/local/bin/sbfspot.3/SBFspotUpload.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2018-04-11 22:53:11 CEST; 4s ago
+  Process: 11521 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null (code=exited, status=0/SUCCESS)
+ Main PID: 11522 (SBFspotUploadDa)
+   CGroup: /system.slice/SBFspotUpload.service
+           └─11522 /usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null
+
+Apr 11 22:53:11 raspberrypi systemd[1]: Starting SBFspot Upload Daemon...
+Apr 11 22:53:11 raspberrypi systemd[1]: Started SBFspot Upload Daemon.
+```
 # ⭐️ _**Testing**_
-**Reboot the Raspberry Pi:**  
-```
-sudo reboot now
-```
 If all goes well, you should see a logfile in /home/pi/smadata/logs:  
 ```
 [23:37:26] INFO: : Starting...
@@ -323,6 +352,8 @@ Run SBFspot for every inverter with -cfg argument
 SBFspot -v -cfgSB4000.cfg
 SBFspot -v -cfgSB3600.cfg
 ```
+
+❗️ Run `SBFspot -?` to explore all other arguments  
 
 ### See also:
 [HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
