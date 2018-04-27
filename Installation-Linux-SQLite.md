@@ -334,6 +334,10 @@ CREATE VIEW vwPvoData AS
     LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
 ```
+# ⭐️ _**Join the Team**_
+* Go to the [SBFspot Team page](https://pvoutput.org/listteam.jsp?tid=613) on PVoutput
+* Click `Join or Leave Team` link
+* Select each system and click `Join` button
 
 # ⭐️ _**Remarks**_
 In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change `BTAddress` or `IP_Address` and the `plantname` in each config and run SBFspot for every inverter.
