@@ -339,6 +339,14 @@ CREATE VIEW vwPvoData AS
 * Click `Join or Leave Team` link
 * Select each system and click `Join` button
 
+# ⭐️ _**Clean up**_
+If everything works fine, delete the source files to recover some diskspace:
+```
+cd /home/pi
+rm -r SBFspot
+rm V3.4.0.tar.gz
+```
+
 # ⭐️ _**Remarks**_
 In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change `BTAddress` or `IP_Address` and the `plantname` in each config and run SBFspot for every inverter.
 
