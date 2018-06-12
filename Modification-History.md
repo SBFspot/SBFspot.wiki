@@ -1,3 +1,10 @@
+## 3.4.1 (12-JUN-2018) (bugfix release)
+### Fixes:
+* Issue [#207](https://github.com/SBFspot/SBFspot/issues/207): How to collect battery statistics with v3.4.0
+* Issue [#218](https://github.com/SBFspot/SBFspot/issues/218): .out file not deleted when daemon stops
+* Fixed some warnings for VS2015
+
+----
 ## 3.4.0 (25-FEB-2018) (bugfix release)
 ### Fixes:
 * Issue [#43](https://github.com/SBFspot/SBFspot/issues/43)  (CP37) : Line endings in UNIX are not CR/LF
