@@ -199,18 +199,21 @@ Description=SBFspot Upload Daemon
 After=network.target
 
 [Service]
-User=root
+User=pi
 Type=forking
 TimeoutStopSec=60
-ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null
-PIDFile=/run/sbfspotupload.pid
-Restart=on-failure
+ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null
+PIDFile=/run/user/1000/sbfspotupload.pid
+Restart=no
 RestartSec=60
 SuccessExitStatus=SIGKILL
 
 [Install]
 WantedBy=default.target
 ```
+* When running daemon as a user other than `pi`, make sure you change the line `User=pi` accordingly.    
+* If `SBFspotUpload.cfg` file is located in another directory, adapt the command line (e.g. `-c /etc/SBFspotUpload.cfg`)
+
 **Enable & start the service:**
 ```
 sudo systemctl enable /usr/local/bin/sbfspot.3/SBFspotUpload.service
@@ -223,10 +226,10 @@ sudo systemctl status SBFspotUpload
 ● SBFspotUpload.service - SBFspot Upload Daemon
    Loaded: loaded (/usr/local/bin/sbfspot.3/SBFspotUpload.service; enabled; vendor preset: enabled)
    Active: active (running) since Wed 2018-04-11 22:53:11 CEST; 4s ago
-  Process: 11521 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null (code=exited, status=0/SUCCESS)
+  Process: 11521 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null (code=exited, status=0/SUCCESS)
  Main PID: 11522 (SBFspotUploadDa)
    CGroup: /system.slice/SBFspotUpload.service
-           └─11522 /usr/local/bin/sbfspot.3/SBFspotUploadDaemon -p /run/sbfspotupload.pid 2>&1> /dev/null
+           └─11522 /usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null
 
 Apr 11 22:53:11 raspberrypi systemd[1]: Starting SBFspot Upload Daemon...
 Apr 11 22:53:11 raspberrypi systemd[1]: Started SBFspot Upload Daemon.
