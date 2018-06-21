@@ -235,7 +235,7 @@ Apr 11 22:53:11 raspberrypi systemd[1]: Starting SBFspot Upload Daemon...
 Apr 11 22:53:11 raspberrypi systemd[1]: Started SBFspot Upload Daemon.
 ```
 # ⭐️ _**Testing**_
-If all goes well, you should see a logfile in /home/pi/smadata/logs:  
+If all goes well, you should see a logfile in /var/log/sbfspot.3:  
 ```
 [23:37:26] INFO: : Starting...
 [23:37:57] INFO: : Uploading 30 datapoints, starting with 20140611,12:10,13775864,2256 => OK (200)
