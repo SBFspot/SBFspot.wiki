@@ -1,6 +1,16 @@
 # HowTo add Ambient Temperature to your PVoutput.org graphs
 ![WUnderground Logo](http://icons-ak.wxug.com/i/wu/wuLogoUrl.png)
 
+❗️ New users can't get an API key for free anymore. [This is what they say about it](https://www.wunderground.com/weather/api/):
+> To improve our services and enhance our relationship with our users, we will no longer provide free weather API keys as part of our program.
+
+I will see how we can manage to use https://openweathermap.org
+
+If you still have an API key, it still should work.    
+But then you probably now how to configure it.
+
+***
+
 Adding a Wunderground weather station enables live temperature data to be combined with your live generation or consumption data.
 ## Details
 * Create an account at [http://www.wunderground.com](http://www.wunderground.com) (Free membership)
