@@ -349,6 +349,12 @@ cd /home/pi
 rm -r SBFspot
 rm V3.4.0.tar.gz
 ```
+:exclamation: When running for a few months, the log directory will get pretty full. Until now I cleaned this manually, but I found a nice command [here](https://github.com/seriouswebby/doc/blob/master/SBFSpot.md) to automate the cleaning.
+The line below creates a scheduled task `cron` at 01:00 to delete all logs older than 1 week:
+```
+(crontab -l ; echo '0 1 * * * find /var/log/sbfspot.3/ -name "*.log" -mtime +7 -delete')|crontab -
+```
+Customize at will.
 
 # ⭐️ _**Remarks**_
 In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change `BTAddress` or `IP_Address` and the `plantname` in each config and run SBFspot for every inverter.
@@ -368,7 +374,7 @@ SBFspot -v -cfgSB4000.cfg
 SBFspot -v -cfgSB3600.cfg
 ```
 
-❗️ Run `SBFspot -?` to explore all other arguments  
+:exclamation: Run `SBFspot -?` to explore all other arguments  
 
 ### See also:
 [HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
