@@ -378,5 +378,5 @@ SBFspot -v -cfgSB3600.cfg
 
 ### See also:
 [HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
-[PVoutput User Community](https://forum.pvoutput.org/)    
+[PVoutput User Community](https://forum.pvoutput.org/c/upload-software/sbfspot)    
 [Zonstraal Forum (Dutch)](https://www.zonstraal.be/forum/)    
