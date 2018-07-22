@@ -188,7 +188,17 @@ Example: `200212345:4321,200223456:4322`
 * `LogDir` : Path for logfiles `/var/log/sbfspot.3`
 
 **Make it autostart after reboot:**  
-Create a `service` file:
+:exclamation: Due to issues with `service` file when using SBFspot V3.4.x (or below), preferred method to autostart daemon is via `rc.local`:    
+```
+sudo nano /etc/rc.local
+```
+**Add these lines above `exit 0`:**
+```
+#Start SBFspotUploadDaemon
+/usr/local/bin/sbfspot.3/SBFspotUploadDaemon 
+```
+ 
+For SBFspot V3.5.0 (daemon V2.0.0) and above: Create a `service` file:
 ```
 sudo nano /usr/local/bin/sbfspot.3/SBFspotUpload.service
 ```
@@ -196,20 +206,17 @@ sudo nano /usr/local/bin/sbfspot.3/SBFspotUpload.service
 ```
 [Unit]
 Description=SBFspot Upload Daemon
-After=network.target
+After=mysql.service mariadb.service network.target
 
 [Service]
 User=pi
-Type=forking
-TimeoutStopSec=60
-ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null
-PIDFile=/run/user/1000/sbfspotupload.pid
-Restart=no
-RestartSec=60
-SuccessExitStatus=SIGKILL
+Type=simple
+TimeoutStopSec=10
+ExecStart=/home/pi/SBFspotUploadDaemon
+Restart=on-success
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target
 ```
 * When running daemon as a user other than `pi`, make sure you change the line `User=pi` accordingly.    
 * If `SBFspotUpload.cfg` file is located in another directory, adapt the command line (e.g. `-c /etc/SBFspotUpload.cfg`)
