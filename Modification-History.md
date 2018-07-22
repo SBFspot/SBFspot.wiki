@@ -1,3 +1,13 @@
+## 3.5.0 (22-JUL-2018) (minor release)
+### Fixes:
+* Fixed [#215](https://github.com/SBFspot/SBFspot/issues/215): Start SBFspotUpload.service failed because the control process exited with error code
+* Fixed [#224](https://github.com/SBFspot/SBFspot/issues/224): SBFSpotUpload.cfg - log level doesn't work
+* Fixed [#230](https://github.com/SBFspot/SBFspot/issues/230): Unknown Inverter Type SBS3.7-10
+
+### Improvements:
+SBFspotUploadDaemon v2.0.0 - Redesigned for systemd (Thanks to Jonathan de Boyne Pollard)
+
+----
 ## 3.4.1 (12-JUN-2018) (bugfix release)
 ### Fixes:
 * Issue [#207](https://github.com/SBFspot/SBFspot/issues/207): How to collect battery statistics with v3.4.0
