@@ -233,10 +233,10 @@ sudo systemctl status SBFspotUpload
 ● SBFspotUpload.service - SBFspot Upload Daemon
    Loaded: loaded (/usr/local/bin/sbfspot.3/SBFspotUpload.service; enabled; vendor preset: enabled)
    Active: active (running) since Wed 2018-04-11 22:53:11 CEST; 4s ago
-  Process: 11521 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null (code=exited, status=0/SUCCESS)
+  Process: 11521 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon (code=exited, status=0/SUCCESS)
  Main PID: 11522 (SBFspotUploadDa)
    CGroup: /system.slice/SBFspotUpload.service
-           └─11522 /usr/local/bin/sbfspot.3/SBFspotUploadDaemon -c /usr/local/bin/sbfspot.3/SBFspotUpload.cfg -p /run/user/1000/sbfspotupload.pid 2>&1> /dev/null
+           └─11522 /usr/local/bin/sbfspot.3/SBFspotUploadDaemon
 
 Apr 11 22:53:11 raspberrypi systemd[1]: Starting SBFspot Upload Daemon...
 Apr 11 22:53:11 raspberrypi systemd[1]: Started SBFspot Upload Daemon.
