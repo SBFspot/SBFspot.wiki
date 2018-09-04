@@ -214,6 +214,7 @@ Type=simple
 TimeoutStopSec=10
 ExecStart=/usr/local/bin/sbfspot.3/SBFspotUploadDaemon
 Restart=on-success
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
