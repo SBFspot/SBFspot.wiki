@@ -6,7 +6,7 @@ Translation by Google: [[NL](https://translate.googleusercontent.com/translate_c
 SQLite is used on Android smartphones and in popular software such as Firefox, Google Chrome. It is the preferred choice for use with SBFspot.
 
 # ⭐️ _**NEW: sbfspot-config**_
-If you're planning to run SBFspot on Raspberry Pi, you can skip this installation manual and just run [sbfspot-config](https://github.com/SBFspot/sbfspot-config)
+If you're planning to run SBFspot on Raspberry Pi, you can skip this installation manual and just run [sbfspot-config](https://github.com/SBFspot/sbfspot-config)    
 Run this command on your Pi and follow the self-explaining menu:
 
 `curl -s https://raw.githubusercontent.com/sbfspot/sbfspot-config/master/sbfspot-config | sudo bash`
