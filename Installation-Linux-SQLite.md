@@ -5,6 +5,14 @@ Translation by Google: [[NL](https://translate.googleusercontent.com/translate_c
 [SQLite](http://sqlite.org/about.html) is a software library that implements a self-contained, serverless, zeroconfiguration, transactional SQL database engine. SQLite is the most widely deployed SQL database engine in the world. The source code for SQLite is in the public domain.  
 SQLite is used on Android smartphones and in popular software such as Firefox, Google Chrome. It is the preferred choice for use with SBFspot.
 
+# ⭐️ _**NEW: sbfspot-config**_
+If you're planning to run SBFspot on Raspberry Pi, you can skip this installation manual and just run [sbfspot-config](https://github.com/SBFspot/sbfspot-config)
+Run this command on your Pi and follow the self-explaining menu:
+
+`curl -s https://raw.githubusercontent.com/sbfspot/sbfspot-config/master/sbfspot-config | sudo bash`
+
+It runs as root, so you might want to take a look at the script first.
+
 # ⭐️ _**Installation**_
 ### :exclamation: _This installation manual is intended for SBFspot V3.4.0 and higher_
 
