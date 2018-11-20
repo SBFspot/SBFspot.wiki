@@ -165,6 +165,10 @@ To upload your data to [PVoutput](https://pvoutput.org) you need a (free) accoun
 ```
 sudo apt-get install libcurl3-dev
 ```
+When you see this message, don't worry, it's OK:
+```
+Note, selecting 'libcurl4-openssl-dev' instead of 'libcurl3-dev'
+```
 **Compile SBFspotUploadDaemon with SQLite support:**  
 ```
 cd ~/SBFspot/SBFspotUploadDaemon
