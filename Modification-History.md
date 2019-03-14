@@ -1,3 +1,12 @@
+## 3.5.1 (14-MAR-2019) (bugfix release)
+### Fixes:
+* Fixed #230: Unknown Inverter Type SBS3.7-10
+* Fixed #261: Unknown Inverter Type STP4.0-3AV-40
+* Fixed #269: SMA STP6.0-3AV-40 no readout with SBFspot?
+* Fixed #279: Unknown inverter type SMA STP6.0-3AV-40
+* Fixed #281: SBFspotUploadDaemon not uploading
+
+----
 ## 3.5.0 (22-JUL-2018) (minor release)
 ### Fixes:
 * Fixed [#215](https://github.com/SBFspot/SBFspot/issues/215): Start SBFspotUpload.service failed because the control process exited with error code
