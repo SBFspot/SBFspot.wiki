@@ -5,6 +5,8 @@
 * Fixed #269: SMA STP6.0-3AV-40 no readout with SBFspot?
 * Fixed #279: Unknown inverter type SMA STP6.0-3AV-40
 * Fixed #281: SBFspotUploadDaemon not uploading
+(Updated 12-APR-2019)
+* Fixed #287: Unknown inverter type SMA STP5.0-3AV-40
 
 ----
 ## 3.5.0 (22-JUL-2018) (minor release)
