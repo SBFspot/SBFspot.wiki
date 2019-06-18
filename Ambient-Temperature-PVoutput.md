@@ -7,7 +7,7 @@
 I will see how we can manage to use https://openweathermap.org
 
 If you still have an API key, it still should work.    
-But then you probably now how to configure it.
+But then you probably know how to configure it.
 
 ***
 
