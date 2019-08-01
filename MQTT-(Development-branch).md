@@ -60,6 +60,8 @@ Client mosqsub|24333-sbfspot sending SUBSCRIBE (Mid: 1, Topic: sbfspot, QoS: 0)
 Client mosqsub|24333-sbfspot received SUBACK
 Subscribed (mid: 1): 0
 ```
+⭐️ 2019-AUG-01: For the moment I can't connect to `test.mosquitto.org`   
+Here's another one: `broker.hivemq.com`
 
 ❗️ **Warning:** In this example I use a public test broker. Don't use this in production.
 When using this public broker, use a unique topic (e.g. sbfspot_123456789 where 123456789 is your inverter serial number)
