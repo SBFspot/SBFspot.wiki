@@ -1,6 +1,6 @@
 ## 3.5.1 (14-MAR-2019) (bugfix release)
 ### Fixes:
-* Fixed [#230](../../issues/230): Unknown Inverter Type SBS3.7-10
+* Fixed [#230](../issues/230): Unknown Inverter Type SBS3.7-10
 * Fixed [#261](../../issues/261): Unknown Inverter Type STP4.0-3AV-40
 * Fixed [#269](../../issues/269): SMA STP6.0-3AV-40 no readout with SBFspot?
 * Fixed [#279](../../issues/279): Unknown inverter type SMA STP6.0-3AV-40
