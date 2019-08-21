@@ -1,18 +1,18 @@
 ## 3.5.1 (14-MAR-2019) (bugfix release)
 ### Fixes:
-* Fixed #230: Unknown Inverter Type SBS3.7-10
-* Fixed #261: Unknown Inverter Type STP4.0-3AV-40
-* Fixed #269: SMA STP6.0-3AV-40 no readout with SBFspot?
-* Fixed #279: Unknown inverter type SMA STP6.0-3AV-40
-* Fixed #281: SBFspotUploadDaemon not uploading
-* Fixed #287: Unknown inverter type SMA STP5.0-3AV-40 (Added 12-APR-2019)
+* Fixed [#230](../../issues/230): Unknown Inverter Type SBS3.7-10
+* Fixed [#261](../../issues/261): Unknown Inverter Type STP4.0-3AV-40
+* Fixed [#269](../../issues/269): SMA STP6.0-3AV-40 no readout with SBFspot?
+* Fixed [#279](../../issues/279): Unknown inverter type SMA STP6.0-3AV-40
+* Fixed [#281](../../issues/281): SBFspotUploadDaemon not uploading
+* Fixed [#287](../../issues/287): Unknown inverter type SMA STP5.0-3AV-40 (Added 12-APR-2019)
 
 ----
 ## 3.5.0 (22-JUL-2018) (minor release)
 ### Fixes:
-* Fixed [#215](https://github.com/SBFspot/SBFspot/issues/215): Start SBFspotUpload.service failed because the control process exited with error code
-* Fixed [#224](https://github.com/SBFspot/SBFspot/issues/224): SBFSpotUpload.cfg - log level doesn't work
-* Fixed [#230](https://github.com/SBFspot/SBFspot/issues/230): Unknown Inverter Type SBS3.7-10
+* Fixed [#215](../../issues/215): Start SBFspotUpload.service failed because the control process exited with error code
+* Fixed [#224](../../issues/224): SBFSpotUpload.cfg - log level doesn't work
+* Fixed [#230](../../issues/230): Unknown Inverter Type SBS3.7-10
 
 ### Improvements:
 SBFspotUploadDaemon v2.0.0 - Redesigned for systemd (Thanks to Jonathan de Boyne Pollard)
@@ -20,25 +20,25 @@ SBFspotUploadDaemon v2.0.0 - Redesigned for systemd (Thanks to Jonathan de Boyne
 ----
 ## 3.4.1 (12-JUN-2018) (bugfix release)
 ### Fixes:
-* Issue [#207](https://github.com/SBFspot/SBFspot/issues/207): How to collect battery statistics with v3.4.0
-* Issue [#218](https://github.com/SBFspot/SBFspot/issues/218): .out file not deleted when daemon stops
+* Issue [#207](../../issues/207): How to collect battery statistics with v3.4.0
+* Issue [#218](../../issues/218): .out file not deleted when daemon stops
 * Fixed some warnings for VS2015
 
 ----
 ## 3.4.0 (25-FEB-2018) (bugfix release)
 ### Fixes:
-* Issue [#43](https://github.com/SBFspot/SBFspot/issues/43)  (CP37) : Line endings in UNIX are not CR/LF
-* Issue [#58](https://github.com/SBFspot/SBFspot/issues/58)  (CP54) : SQL Support for battery inverters
-* Issue [#98](https://github.com/SBFspot/SBFspot/issues/98)  (CP93) : Add PID-File for SBFspotUploadDaemon
-* Issue [#158](https://github.com/SBFspot/SBFspot/issues/158) (CP154): Reference to 'uint64_t' is ambiguous
-* Issue [#171](https://github.com/SBFspot/SBFspot/issues/171) (CP167): SMA SB6.0-US Communication Hanging (See also unreleased V3.3.3)
-* Issue [#173](https://github.com/SBFspot/SBFspot/issues/173) (CP169): fixed path "date_time_zonespec.csv"
-* Issue [#174](https://github.com/SBFspot/SBFspot/issues/174) (CP170): Not completely silent with -q
-* Issue [#177](https://github.com/SBFspot/SBFspot/issues/177) (CP173): MySQL EToday and ETotal as integer
-* Issue [#183](https://github.com/SBFspot/SBFspot/issues/183) (CP179): Not identifying new SMA SB 3.6-1 40-AV
-* Issue [#184](https://github.com/SBFspot/SBFspot/issues/184) (CP180): Unknown Inverter Type
-* Issue [#185](https://github.com/SBFspot/SBFspot/issues/185) (CP181): Tool goes to broadcast and search inverter when 10.1.1.1-9 IPs used
-* Issue [#186](https://github.com/SBFspot/SBFspot/issues/186) (CP182): New Sunny Boy inverters are unknown
+* Issue [#43](../../issues/43)  (CP37) : Line endings in UNIX are not CR/LF
+* Issue [#58](../../issues/58)  (CP54) : SQL Support for battery inverters
+* Issue [#98](../../issues/98)  (CP93) : Add PID-File for SBFspotUploadDaemon
+* Issue [#158](../../issues/158) (CP154): Reference to 'uint64_t' is ambiguous
+* Issue [#171](../../issues/171) (CP167): SMA SB6.0-US Communication Hanging (See also unreleased V3.3.3)
+* Issue [#173](../../issues/173) (CP169): fixed path "date_time_zonespec.csv"
+* Issue [#174](../../issues/174) (CP170): Not completely silent with -q
+* Issue [#177](../../issues/177) (CP173): MySQL EToday and ETotal as integer
+* Issue [#183](../../issues/183) (CP179): Not identifying new SMA SB 3.6-1 40-AV
+* Issue [#184](../../issues/184) (CP180): Unknown Inverter Type
+* Issue [#185](../../issues/185) (CP181): Tool goes to broadcast and search inverter when 10.1.1.1-9 IPs used
+* Issue [#186](../../issues/186) (CP182): New Sunny Boy inverters are unknown
 
 ### Other fixes & improvements
 * Fix SayHello banner printed twice when using -?
