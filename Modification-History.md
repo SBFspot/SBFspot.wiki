@@ -199,7 +199,7 @@ Although not tested by me, I've been told this SBFspot version compiles and runs
 * [Issue C55](https://sbfspot.codeplex.com/workitem/55): Upload error with SQLite
 
 ----
-## 3.0.0 (29-AUG-2014) 2nd Birthday Release
+## 3.0.0 (29-AUG-2014) 2nd Anniversary Release
 ### Enhancements:
 * SQL support
 * New Linux daemon or Windows service handles upload to PVoutput.org
