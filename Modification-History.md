@@ -5,7 +5,7 @@
 * Fixed [#328](../issues/328): Unknown inverter type Sunny Boy Storage 6.0
 
 ### Enhancements:
-* MQTT support (See Wiki for more info)
+* MQTT support (See [MQTT Wiki](../wiki/MQTT) for more info)
 
 ----
 ## 3.5.3 (07-JUL-2019) (unreleased bugfix)
