@@ -1,3 +1,25 @@
+## 3.6.0 (08-OCT-2019) (minor release)
+### Fixes:
+* Fixed : Error! Could not open file C\?\C:\PathToConfig\SBFspot.cfg (Windows only - reported by mail)
+* Fixed [#327](../issues/327): Unknown inverter: Sunny Boy Storage 5.0 (SBS5.0-10) & Sunny Tripower 10.0 (STP10.0-3AV-40)
+* Fixed [#328](../issues/328): Unknown inverter type Sunny Boy Storage 6.0
+
+### Enhancements:
+* MQTT support (See Wiki for more info)
+
+----
+## 3.5.3 (07-JUL-2019) (unreleased bugfix)
+### Fixes:
+* Fixed [#302](../issues/302): Unknown Inverter Type - SMA Sunny Tripower 3.0
+* Fixed [#309](../issues/309): Unknown Inverter Type - SMA Sunny Tripower 8.0
+* Fix warnings [-Wformat-truncation=] Raspbian Buster (gcc 8.3)
+
+----
+## 3.5.2 (19-JUN-2019) (bugfix release)
+### Fixes:
+* Fixed [#297](../issues/297): 0x000024BA and Inverter Type=SB3.6-1AV-41
+
+----
 ## 3.5.1 (14-MAR-2019) (bugfix release)
 ### Fixes:
 * Fixed [#230](../issues/230): Unknown Inverter Type SBS3.7-10
@@ -62,7 +84,7 @@ SBFspotUploadDaemon v2.0.0 - Redesigned for systemd (Thanks to Jonathan de Boyne
 * [Issue C160](https://sbfspot.codeplex.com/workitem/160): Doesn't compile with gcc 6.1.1 (Fedora 24)
 
 ----
-## 3.3.1 (31-MAY-2016) (minor release - stable)
+## 3.3.1 (31-MAY-2016) (bugfix release - stable)
 This release does not contain the functionalities of V3.2.0
 ### Enhancements:
 * Changed functionality of SynchTime config parameter (can be a value of 0-30 instead of 0-1)
