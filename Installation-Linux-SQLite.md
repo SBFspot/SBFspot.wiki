@@ -46,12 +46,14 @@ sudo mkdir /var/log/sbfspot.3
 sudo chown -R pi:pi /var/log/sbfspot.3
 ```
 **Download sourcecode to your Raspberry Pi:**    
+Take a look [here](https://github.com/SBFspot/SBFspot/releases) for the latest version and set `sbfspot_version` variable accordingly:
 ```
-wget –N https://github.com/SBFspot/SBFspot/archive/V3.5.0.tar.gz
+sbfspot_version=3.6.0
+wget –c https://github.com/SBFspot/SBFspot/archive/V$sbfspot_version.tar.gz
 ```
 **Untar the sourcecode:**    
 ```
-tar -xvf V3.5.0.tar.gz -C SBFspot --strip-components 1
+tar -xvf V$sbfspot_version.tar.gz -C SBFspot --strip-components 1
 ```
 **Compile SBFspot with SQLite support:**
 ```
@@ -367,7 +369,7 @@ If everything works fine, delete the source files to recover some diskspace:
 ```
 cd /home/pi
 rm -r SBFspot
-rm V3.5.0.tar.gz
+rm V$sbfspot_version.tar.gz
 ```
 :exclamation: When running for a few months, the log directory will get pretty full. Until now I cleaned this manually, but I found a nice command [here](https://github.com/seriouswebby/doc/blob/master/SBFSpot.md) to automate the cleaning.
 The line below creates a scheduled task `cron` at 01:00 to delete all logs older than 1 week:
