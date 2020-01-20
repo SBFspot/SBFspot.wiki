@@ -12,10 +12,11 @@
     sudo apt-get -y install libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
     sudo apt-get -y install sqlite3 libsqlite3-dev
 
-**Build SBFspot 3.6.0**
+**Build and install SBFspot 3.6.0**
 
     cd SBFspot/SBFspot
     make sqlite
+    sudo make install_sqlite
 
 **Install MQTT broker (optional if you have already a broker running)**
 
