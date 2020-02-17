@@ -138,6 +138,20 @@ When using this public broker, use a unique topic (e.g. sbfspot_123456789 where 
 
     ./SBFspot -v5 -mqtt
 
+**Enable MQTT on existing configuration**
+
+Add -mqtt switch to `/usr/local/bin/sbfspot.3/daydata`
+```
+/usr/local/bin/sbfspot.3/daydata -mqtt
+```
+Or edit daydata script
+```
+#!/bin/bash
+#
+log=/home/pi/smadata/logs/MyPlant_$(date '+%Y%m%d').log
+/usr/local/bin/sbfspot.3/SBFspot -v -ad1 -am0 -ae0 -mqtt -cfg/usr/local/bin/sbfspot.3/SBFspot.cfg $1 $2 $3 $4 $5 &>>$log
+```
+
 ```
 Client mosqsub|24333-sbfspot received PUBLISH (d0, q0, r0, m0, 'sbfspot', ... (257 bytes))
 Timestamp:29/07/2019 12:06:09;InvSerial:210027****;InvName:SB4000TL - 210027****;InvStatus:Ok;InvTemperature:46.730;InvGridRelay:Closed;EToday:3.134;ETotal:35584.849;PACTot:2153.000;UDC1:337.180;UDC2:164.320;IDC1:4.488;IDC2:4.431;PDC1:1513.000;PDC2:727.000;
