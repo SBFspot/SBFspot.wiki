@@ -90,6 +90,6 @@ ALTER VIEW vwPvoData AS
 
 ![pvo_temperature_issue](https://user-images.githubusercontent.com/1931158/31098330-81344a66-a7c2-11e7-993f-53a76c6d8b0c.png)
 
-:book: Read also the "Tweaking" section in the [Quick Reference Guide](https://sbfspot.codeplex.com/releases/view/612778)
+:book: Read also the "Tweaking" section in the [Installation Linux SQLite](https://github.com/SBFspot/SBFspot/wiki/Installation-Linux-SQLite)
 
 >:exclamation: If you have more than one system defined, be sure to create an API key for each system. If you use the same key for different systems, you will exceed the 500 requests per day limit of Wunderground, especially when your systems are set up for 5 minutes interval.
