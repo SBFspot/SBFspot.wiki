@@ -31,4 +31,6 @@ PVoutput_Key=0123456789abcdefcafecafe0123456789abcdef
 **PVoutput_Key** is the 40 character API key.    
 The SID and the API key can be found on the [PVOutput settings page](https://pvoutput.org/account.jsp)
 
+### Check daemon logging:
+
 
