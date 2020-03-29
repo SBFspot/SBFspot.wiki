@@ -28,6 +28,7 @@ PVoutput_SID=2100123456:12345
 PVoutput_Key=0123456789abcdefcafecafe0123456789abcdef
 ```
 **PVoutput_SID** is a combination of your inverter's serial number and your PVOutput.org System ID (SID). If you have a typo in one of them, nothing gets uploaded.    
+
 **PVoutput_Key** is the 40 character API key.    
 The SID and the API key can be found on the [PVOutput settings page](https://pvoutput.org/account.jsp)
 
