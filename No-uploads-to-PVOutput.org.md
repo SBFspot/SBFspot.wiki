@@ -1,4 +1,4 @@
-## This page is "Under Construction"
+This wiki page gives you some troubleshooting tips when upload to PVOutput.org fails.    
 
 ### Check the time of your inverter:    
 `/usr/local/bin/sbfspot.3/SBFspot -v -nosql -nocsv -finq`    
@@ -28,10 +28,47 @@ PVoutput_SID=2100123456:12345
 PVoutput_Key=0123456789abcdefcafecafe0123456789abcdef
 ```
 **PVoutput_SID** is a combination of your inverter's serial number and your PVOutput.org System ID (SID). If you have a typo in one of them, nothing gets uploaded.    
+When you have two inverters, separate each Serial:SID with a comma: `PVoutput_SID=2100123456:12345,2100654321:23456`    
+Do not use the same SID for different Serial Numbers.    
 
 **PVoutput_Key** is the 40 character API key.    
 The SID and the API key can be found on the [PVOutput settings page](https://pvoutput.org/account.jsp)
 
 ### Check daemon logging:
+First, check systemd log for possible issues:    
+`journalctl|grep SBFspotUpload`    
 
+Depending on the setup, actual daemon logging is stored in `/home/pi/smadata/logs` or `/var/logs/sbfspot.3`    
+`cat /var/logs/sbfspot.3/SBFspotUpload20200326.log`
+```
+[00:17:18] INFO: SBFspotUploadDaemon Version 2.0.0
+[00:17:18] INFO: Starting Daemon...
+[06:56:04] INFO: Uploading 2 datapoints, starting with 20200326,06:50,37547866,0,,,26.9,233.15 => OK (200)
+[07:01:06] INFO: Uploading datapoint: 20200326,07:00,37547872,48,,,29.1,233.4 => OK (200)
+[07:06:04] INFO: Uploading datapoint: 20200326,07:05,37547876,48,,,29.7,233.95 => OK (200)
+```
+If the log contains an ERROR, go to the "Possible Errors" section below
+
+### Check data:
+If the logfiles are empty or contain only `INFO: Starting Daemon...` you need to check the data
+Start SQLite3:
+```
+pi@sbfspot:~ $ sqlite3 /home/pi/smadata/SBFspot.db
+SQLite version 3.27.2 2019-02-25 16:06:06
+Enter ".help" for usage hints.
+sqlite> 
+```
+Query for inverters and serial numbers
+```
+sqlite> select * from vwinverters;
+2100123456|SB4000TL - 2100123456|SB 4000TL-20|03.01.05.R|2020-03-29 18:50:03|898|11816|37623641|39593.5|38484.5|OK|Closed|38.31
+```
+Query for day data:
+
+
+## Possible Errors
+### Bad request 400: Power value too high for system size
+```
+[16:58:04] ERROR: Uploading 100 datapoints, starting with 20190725,07:05,12948472,155381676,,,9.7,231.24 Bad request 400: Power value [155381676] too high for system size [3712]
+```
 
