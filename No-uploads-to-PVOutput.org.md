@@ -50,7 +50,7 @@ Depending on the setup, actual daemon logging is stored in `/home/pi/smadata/log
 If the log contains an ERROR, go to the "Possible Errors" section below
 
 ### Check data:
-If the logfiles are empty or contain only `INFO: Starting Daemon...` you need to check the data
+If the logfiles are empty or contain only `INFO: Starting Daemon...` you need to check the data    
 Start SQLite3:
 ```
 pi@sbfspot:~ $ sqlite3 /home/pi/smadata/SBFspot.db
@@ -63,12 +63,44 @@ Query for inverters and serial numbers
 sqlite> select * from vwinverters;
 2100123456|SB4000TL - 2100123456|SB 4000TL-20|03.01.05.R|2020-03-29 18:50:03|898|11816|37623641|39593.5|38484.5|OK|Closed|38.31
 ```
-Query for day data:
-
+Query for daydata: (you should see most recent data)
+```
+sqlite> select * from vwdaydata order by timestamp desc limit 5;
+2020-03-29 18:50:00|SB4000TL - 2100123456|SB 4000TL-20|2100123456|37638884|12|
+2020-03-29 18:45:00|SB4000TL - 2100123456|SB 4000TL-20|2100123456|37638883|24|
+2020-03-29 18:40:00|SB4000TL - 2100123456|SB 4000TL-20|2100123456|37638881|48|
+2020-03-29 18:35:00|SB4000TL - 2100123456|SB 4000TL-20|2100123456|37638877|72|
+2020-03-29 18:30:00|SB4000TL - 2100123456|SB 4000TL-20|2100123456|37638871|120|
+```
+Query PVOutput upload data: (Replace Serial with yours or comment out with --)    
+You should see at least 1 record
+```
+SELECT strftime('%Y%m%d,%H:%M',TimeStamp) DTTM,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12
+FROM [vwPvoData]
+WHERE TimeStamp>DATE(DATE(),'-14 day')
+    AND PVoutput IS NULL
+--  AND Serial=2100123456
+ORDER BY TimeStamp
+LIMIT 5;
+```
 
 ## Possible Errors
-### Bad request 400: Power value too high for system size
+### Power value too high for system size
 ```
 [16:58:04] ERROR: Uploading 100 datapoints, starting with 20190725,07:05,12948472,155381676,,,9.7,231.24 Bad request 400: Power value [155381676] too high for system size [3712]
 ```
+PVOutput detected a too high power value for your system and refuses the data. Remove the value from the DayData table:
+
+
+### addBatchStatus() returned Couldn't resolve host name
+This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
+
+### addBatchStatus() returned Timeout was reached
+This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
+
+### addBatchStatus() returned Couldn't connect to server
+This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
+
+### <SystemName> is not yet member of SBFspot Team. Consider joining at http://pvoutput.org/listteam.jsp?tid=613
+If you like SBFspot and you're uploading to PVOutput.org, please join the [SBFspot Team](https://pvoutput.org/team.jsp?o=c&d=desc)
 
