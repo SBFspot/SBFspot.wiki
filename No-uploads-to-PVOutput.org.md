@@ -101,6 +101,6 @@ This is a (temporary) network error. Fix network issue or wait. Daemon will resu
 ### addBatchStatus() returned Couldn't connect to server
 This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
 
-### <SystemName> is not yet member of SBFspot Team. Consider joining at http://pvoutput.org/listteam.jsp?tid=613
+### 'SystemName' is not yet member of SBFspot Team. Consider joining at [pvoutput.org/listteam.jsp](https://pvoutput.org/listteam.jsp?tid=613)
 If you like SBFspot and you're uploading to PVOutput.org, please join the [SBFspot Team](https://pvoutput.org/team.jsp?o=c&d=desc)
 
