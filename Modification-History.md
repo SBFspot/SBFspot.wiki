@@ -1,3 +1,21 @@
+## 3.7.0 (20-JUN-2020) (minor release)
+### Fixes:
+* Fixed [#334](../issues/334): MQTT JSON Publish - different attribute notation on multiple instances
+* Fixed [#337](../issues/337): Unknown Inverter Type SB7.7-1SP-US-41
+* Fixed [#350](../issues/350): Limitation for MQTT keywords?
+* Fixed [#352](../issues/352): Unknown Inverter Type SBS6.0-US-10
+* Fixed [#361](../issues/361): Openwrt
+* Fixed [#371](../issues/371): Some bugfixes with a SMA Home Manager 2.0 in the network
+* Fixed [#374](../issues/374): Fixed bug where efficiency was always 0 in ExportSpotDataToCSV
+* Fixed [#390](../issues/390): sbfspot and mysql/mariadb
+* Fixed [#391](../issues/391): Unknown Inverter: SMA Sunny Island 4.4M-13
+
+### Enhancements:
+* Added [#367](../issues/367): Added support for SB 240 & Multigate-10 by merging 3.2.1 (Thanks to Rob Meerwijk)
+* Added Edimax Smart Plugs and some newer inverters
+* Renamed Optical Global Peak to SMA ShadeFix
+
+----
 ## 3.6.0 (08-OCT-2019) (minor release)
 ### Fixes:
 * Fixed : Error! Could not open file C\?\C:\PathToConfig\SBFspot.cfg (Windows only - reported by mail)
@@ -670,7 +688,7 @@ Changes not tracked
 
 ----
 #### Registered Trademarks
-SMA, Speedwire, Sunny Webbox, Sunny Home Manager, Sunny Beam, Sunny Boy, Windy Boy, Sunny Island and Sunny Explorer are registered trademarks of [SMA Solar Technology AG](http://www.sma.de)
+SMA, Speedwire, Sunny Webbox, Sunny Home Manager, Sunny Beam, Sunny Boy, Windy Boy, Sunny Island, ShadeFix and Sunny Explorer are registered trademarks of [SMA Solar Technology AG](http://www.sma.de)
 
 ----
 
