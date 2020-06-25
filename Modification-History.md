@@ -4,9 +4,9 @@
 * Fixed [#337](../issues/337): Unknown Inverter Type SB7.7-1SP-US-41
 * Fixed [#350](../issues/350): Limitation for MQTT keywords?
 * Fixed [#352](../issues/352): Unknown Inverter Type SBS6.0-US-10
-* Fixed [#361](../issues/361): Openwrt
-* Fixed [#371](../issues/371): Some bugfixes with a SMA Home Manager 2.0 in the network
-* Fixed [#374](../issues/374): Fixed bug where efficiency was always 0 in ExportSpotDataToCSV
+* Merged [#361](../issues/361): Openwrt
+* Merged [#371](../issues/371): Some bugfixes with a SMA Home Manager 2.0 in the network
+* Merged [#374](../issues/374): Fixed bug where efficiency was always 0 in ExportSpotDataToCSV
 * Fixed [#390](../issues/390): sbfspot and mysql/mariadb
 * Fixed [#391](../issues/391): Unknown Inverter: SMA Sunny Island 4.4M-13
 
