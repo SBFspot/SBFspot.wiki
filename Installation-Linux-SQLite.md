@@ -125,7 +125,7 @@ sqlite> .quit
 :exclamation: Make sure you are in the /home/pi/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
 # ⭐️ _**Automation**_
-To collect data, SBFspot should run every 5 minutes from 06:00 till 22:00 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
+To collect data, SBFspot should run every 5 minutes from 06:00 till 22:55 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
 ```
 cd /usr/local/bin/sbfspot.3
 sudo nano daydata
