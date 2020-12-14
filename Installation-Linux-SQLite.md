@@ -39,11 +39,11 @@ sudo apt-get install sqlite3 libsqlite3-dev
 ```
 **Create directories:**
 ```
-cd /home/pi
+cd ~
 mkdir smadata
 mkdir SBFspot
 sudo mkdir /var/log/sbfspot.3
-sudo chown -R pi:pi /var/log/sbfspot.3
+sudo chown -R $USER:$USER /var/log/sbfspot.3
 ```
 **Download sourcecode to your Raspberry Pi:**    
 Take a look [here](https://github.com/SBFspot/SBFspot/releases) for the latest version and set `sbfspot_version` variable accordingly:
@@ -66,13 +66,13 @@ sudo make install_sqlite
 ```
 # ⭐️ _**Database setup**_    
 ```
-cd /home/pi/smadata
-sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/CreateSQLiteDB.sql
+cd ~/smadata
+sqlite3 SBFspot.db < ~/SBFspot/SBFspot/CreateSQLiteDB.sql
 ```
-This should create /home/pi/smadata/SBFspot.db    
+This should create ~/smadata/SBFspot.db    
 :exclamation: If you are upgrading, use `Update_340_SQLite.sql`
 ```
-sqlite3 SBFspot.db < /home/pi/SBFspot/SBFspot/Update_340_SQLite.sql
+sqlite3 SBFspot.db < ~/SBFspot/SBFspot/Update_340_SQLite.sql
 ```
 As a quick test, you can already execute a simple query:
 ```
@@ -103,7 +103,7 @@ If you have more than one inverter, each inverter should have the same NetID > 1
 * `Plantname` : Name for your installation    
 * `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. http://itouchmap.com/latlong.html
 * `Timezone` : See `date_time_zonespec.csv` for a valid timezone or type `cat /etc/timezone`    
-* `SQL_Database` : Path to SQLite database – default `/home/pi/smadata/SBFspot.db`    
+* `SQL_Database` : Path to SQLite database – default `~/smadata/SBFspot.db`    
 
 # ⭐️ _**Testing**_
 ```
@@ -111,7 +111,7 @@ If you have more than one inverter, each inverter should have the same NetID > 1
 ```
 Now we can check if there is something in the db (don’t forget the ‘;’ at the end of each query):    
 ```
-cd /home/pi/smadata
+cd ~/smadata
 sqlite3 SBFspot.db
 SQLite version 3.7.13 2012-06-11 02:05:22
 Enter ".help" for instructions
@@ -122,7 +122,7 @@ sqlite> select * from inverters;
 2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0
 sqlite> .quit
 ```
-:exclamation: Make sure you are in the /home/pi/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
+:exclamation: Make sure you are in the ~/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
 # ⭐️ _**Automation**_
 To collect data, SBFspot should run every 5 minutes from 06:00 till 22:55 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
@@ -296,7 +296,7 @@ CREATE VIEW vwPvoData AS
 ```
 Suppose we want ambient temperature (Weather Underground) instead of inverter temperature and DC voltage instead of AC. In the example below this is achieved by replacing the data for `V5` and `V6`.
 ```
-cd /home/pi/smadata
+cd ~/smadata
 sqlite3 SBFspot
 ```
 Since SQLite doesn’t allow us to alter a view, we have to delete it first:  
@@ -367,7 +367,7 @@ CREATE VIEW vwPvoData AS
 # ⭐️ _**Clean up**_
 If everything works fine, delete the source files to recover some diskspace:
 ```
-cd /home/pi
+cd ~
 rm -r SBFspot
 rm V$sbfspot_version.tar.gz
 ```
