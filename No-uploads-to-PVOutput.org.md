@@ -1,4 +1,5 @@
 This wiki page gives you some troubleshooting tips when upload to PVOutput.org fails.    
+(Work in progress...)
 
 ### Check the time of your inverter:    
 `/usr/local/bin/sbfspot.3/SBFspot -v -nosql -nocsv -finq`    
@@ -90,7 +91,7 @@ LIMIT 5;
 [16:58:04] ERROR: Uploading 100 datapoints, starting with 20190725,07:05,12948472,155381676,,,9.7,231.24 Bad request 400: Power value [155381676] too high for system size [3712]
 ```
 PVOutput detected a too high power value for your system and refuses the data. Remove the value from the DayData table:
-
+(TODO: add query)
 
 ### addBatchStatus() returned Couldn't resolve host name
 This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
@@ -102,5 +103,5 @@ This is a (temporary) network error. Fix network issue or wait. Daemon will resu
 This is a (temporary) network error. Fix network issue or wait. Daemon will resume upload when possible.
 
 ### 'SystemName' is not yet member of SBFspot Team. Consider joining at [pvoutput.org/listteam.jsp](https://pvoutput.org/listteam.jsp?tid=613)
-If you like SBFspot and you're uploading to PVOutput.org, please join the [SBFspot Team](https://pvoutput.org/team.jsp?o=c&d=desc)
+This is not an error. Just a gentle reminder to join the [SBFspot Team](https://pvoutput.org/team.jsp?o=c&d=desc)
 
