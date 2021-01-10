@@ -22,20 +22,20 @@ sudo apt-get update
 ```
 **Install Bluetooth (required, even with Speedwire):**    
 ```
-sudo apt-get --no-install-recommends install bluetooth libbluetooth-dev
+sudo apt-get -y --no-install-recommends install bluetooth libbluetooth-dev
 ```
 **Install boost:**
 * Required libraries only (Recommended):
 ```
-sudo apt-get install libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
+sudo apt-get install -y libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
 ```
 * Complete build system:
 ```
-sudo apt-get install libboost-all-dev
+sudo apt-get install -y libboost-all-dev
 ```
 **Install SQLite:**
 ```
-sudo apt-get install sqlite3 libsqlite3-dev
+sudo apt-get install -y sqlite3 libsqlite3-dev
 ```
 **Create directories:**
 ```
@@ -54,6 +54,10 @@ wget –c https://github.com/SBFspot/SBFspot/archive/V$sbfspot_version.tar.gz
 **Untar the sourcecode:**    
 ```
 tar -xvf V$sbfspot_version.tar.gz -C SBFspot --strip-components 1
+```
+If you want to build the latest master branch:    
+```
+git clone https://github.com/SBFspot/SBFspot.git
 ```
 **Compile SBFspot with SQLite support:**
 ```
@@ -165,7 +169,7 @@ To upload your data to [PVoutput](https://pvoutput.org) you need a (free) accoun
 
 **Install Curl:**  
 ```
-sudo apt-get install libcurl4-openssl-dev
+sudo apt-get install -y libcurl4-openssl-dev
 ```
 **Compile SBFspotUploadDaemon with SQLite support:**  
 ```
