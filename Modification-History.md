@@ -1,3 +1,14 @@
+## 3.7.1 (11-JAN-2021) (bugfix release)
+### Fixes:
+* Fixed makefile - make should copy *ALL* .sql files
+* Fixed undefined reference to 'boost::system::system_category()' introduced with [PR #361](../issues/361)
+* Fixed [#403](../issues/403): issue compiling with nosql (undefined reference)
+* Fixed [#409](../issues/409): Invalid timezone specified (updated date_time_zonespec.csv)
+* Fixed [#412](../issues/412): skipping unresponsive inverter
+* Fixed [#417](../issues/417): MQTT publishing issue
+* Merged [#413](../issues/413): Add CMake support
+
+----
 ## 3.7.0 (20-JUN-2020) (minor release)
 ### Fixes:
 * Fixed [#334](../issues/334): MQTT JSON Publish - different attribute notation on multiple instances
