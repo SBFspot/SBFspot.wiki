@@ -1,3 +1,14 @@
+## 3.8.0 (18-MAR-2021) (minor release)
+### Fixes:
+* Fixed [#403](../issues/403): issue compiling with nosql (undefined reference)
+* Fixed memory leaks (see [#318](../issues/318))
+* Fixed [#7](../issues/7) MariaDB10 with Port 3307
+* Fixed SQL daydata export (for PVoutput) : Include zero record, just after production stopped
+* Fixed [#395](../issues/395) Mix of ISO-8859-1 and UTF-8, CRLF and LF line endings
+* Merged [#425](../issues/425) Move Inverter related stuff to dedicated class
+* Fixed [#290](../issues/290) Etoday and temperature are shown as ZERO from STP6.0 inverter
+
+----
 ## 3.7.1 (11-JAN-2021) (bugfix release)
 ### Fixes:
 * Fixed makefile - make should copy *ALL* .sql files
