@@ -1,3 +1,12 @@
+## 3.8.1 (18-APR-2021) (bugfix release)
+### Fixes:
+* Fixed [#448](../issues/448): Error:sqlite3_exec() returned: "UNIQUE constraint failed"
+* Fixed [#378](../issues/378): MQTT: Missing Parameter BT-Signal - PdcTot
+* Merge [#450](../issues/450): MQTT: let sunrise/sunset timestamps obey configured format
+
+### Enhancements:
+* Added [#402](../issues/402): How to specify bluetooth device on Raspbian?
+
 ## 3.8.0 (18-MAR-2021) (minor release)
 ### Fixes:
 * Fixed [#403](../issues/403): issue compiling with nosql (undefined reference)
