@@ -2,7 +2,7 @@
 ### Fixes:
 * Fixed [#448](../issues/448): Error:sqlite3_exec() returned: "UNIQUE constraint failed"
 * Fixed [#378](../issues/378): MQTT: Missing Parameter BT-Signal - PdcTot
-* Merge [#450](../issues/450): MQTT: let sunrise/sunset timestamps obey configured format
+* Merged [#450](../issues/450): MQTT: let sunrise/sunset timestamps obey configured format
 
 ### Enhancements:
 * Added [#402](../issues/402): How to specify bluetooth device on Raspbian?
