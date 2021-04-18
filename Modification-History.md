@@ -7,6 +7,7 @@
 ### Enhancements:
 * Added [#402](../issues/402): How to specify bluetooth device on Raspbian?
 
+----
 ## 3.8.0 (18-MAR-2021) (minor release)
 ### Fixes:
 * Fixed [#403](../issues/403): issue compiling with nosql (undefined reference)
