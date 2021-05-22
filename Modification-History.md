@@ -1,3 +1,12 @@
+## 3.8.2 (22-MAY-2021) (bugfix release)
+### Fixes:
+* [#455](../issues/455): Voltages and Currents in .csv file swapped for battery inverter
+* [#428](../issues/428): SBFspotUploadDaemon crash
+* [#459](../issues/459): Incorrect Calculated EToday
+* [#330](../issues/330): From Sqlite3 to MySQL
+* [#457](../issues/457): Serial number too big for defined field
+
+----
 ## 3.8.1 (18-APR-2021) (bugfix release)
 ### Fixes:
 * Fixed [#448](../issues/448): Error:sqlite3_exec() returned: "UNIQUE constraint failed"
