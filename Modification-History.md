@@ -1,3 +1,10 @@
+## 3.8.3 (12-SEP-2021) (bugfix release)
+### Fixes:
+* [#476](../issues/476): V3.8.2 fails to compile on Fedora 34
+* [#467](../issues/467): Let executable return errors in Inverter::process()
+* [#482](../issues/482): Some data missing on 2nd Inverter
+
+----
 ## 3.8.2 (22-MAY-2021) (bugfix release)
 ### Fixes:
 * [#455](../issues/455): Voltages and Currents in .csv file swapped for battery inverter
