@@ -2,7 +2,7 @@
 ***
 # **Documentation**
 ### SBFspot V3.4.0 and higher
-* [SBFspot Installation on Linux with SQLite](./Installation-Linux-SQLite)
+* [SBFspot Installation on Linux with SQLite](https://github.com/SBFspot/SBFspot/wiki/Installation-Linux-SQLite)
 
 ### SBFspot V3.3.2 and lower
 * [SBFspot V3 Quick Reference Linux EN 1.0](https://github.com/SBFspot/SBFspot/files/1696796/SBFspot.V3.Quick.Reference.Linux.EN.1.0.pdf)    
