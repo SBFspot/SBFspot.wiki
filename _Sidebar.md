@@ -1,5 +1,5 @@
 [Home](https://github.com/SBFspot/SBFspot/wiki/)  
-[Modification History](../Modification-History)  
+[Modification History](https://github.com/SBFspot/SBFspot/wiki/Modification-History)  
 [No uploads to PVOutput.org](https://github.com/SBFspot/SBFspot/wiki/No-uploads-to-PVOutput.org)  
 [MQTT](https://github.com/SBFspot/SBFspot/wiki/MQTT)   
 [FAQ](https://github.com/SBFspot/SBFspot/wiki/FAQ-&-HowTo's)
