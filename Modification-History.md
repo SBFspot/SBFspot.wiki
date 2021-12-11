@@ -1,3 +1,18 @@
+## 3.8.4 (11-DEC-2021) (bugfix release)
+### Fixes:
+Various issues fixed related to "Bad request 400: Power value too high for system size"
+Fix 384/137/381/313/... Bad request 400: Power value too high for system size
+* [#137](../issues/137): workaround for: Power value too high for system size
+* [#313](../issues/313): Bad request 400: Power value [15538XXXX] too high for system size [1212]
+* [#381](../issues/381): Continual Error Loops - "Power value [XXXXXXXX] too high for system size [3640]
+* [#384](../issues/384): No data received at pvoutput
+
+### Enhancements and other changes:
+* Improved event decoding
+* Dump events to console
+* Cleanup verbose/debug messages
+
+----
 ## 3.8.3 (12-SEP-2021) (bugfix release)
 ### Fixes:
 * [#476](../issues/476): V3.8.2 fails to compile on Fedora 34
