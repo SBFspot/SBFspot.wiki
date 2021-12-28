@@ -1,11 +1,24 @@
+## 3.9.0 (28-DEC-2021) (minor release)
+### Fixes:
+* Fixed [#3](../issues/3): Three string SMA inverters
+* Fixed [#401](../issues/401): Multiple strings support
+* Fixed [#421](../issues/421): SMA core2 has 12 strings
+* Fixed [#496](../issues/496): WakeUp/Sleep time in MQTT
+* Fixed [#419](../issues/419): SMA Energymeter & SMA Inverter: report current MeteringGridMsTotW*
+* Merged [#420/#440](../issues/440): (manually merged) Add inverter power measurements from a connected energy meter
+
+### Other changes:
+* Removed Web Solar Log (WSL) support
+
+----
 ## 3.8.4 (11-DEC-2021) (bugfix release)
 ### Fixes:
 Various issues fixed related to "Bad request 400: Power value too high for system size"
 Fix 384/137/381/313/... Bad request 400: Power value too high for system size
-* [#137](../issues/137): workaround for: Power value too high for system size
-* [#313](../issues/313): Bad request 400: Power value [15538XXXX] too high for system size [1212]
-* [#381](../issues/381): Continual Error Loops - "Power value [XXXXXXXX] too high for system size [3640]
-* [#384](../issues/384): No data received at pvoutput
+* Fixed [#137](../issues/137): workaround for: Power value too high for system size
+* Fixed [#313](../issues/313): Bad request 400: Power value [15538XXXX] too high for system size [1212]
+* Fixed [#381](../issues/381): Continual Error Loops - "Power value [XXXXXXXX] too high for system size [3640]
+* Fixed [#384](../issues/384): No data received at pvoutput
 
 ### Enhancements and other changes:
 * Improved event decoding
@@ -15,18 +28,18 @@ Fix 384/137/381/313/... Bad request 400: Power value too high for system size
 ----
 ## 3.8.3 (12-SEP-2021) (bugfix release)
 ### Fixes:
-* [#476](../issues/476): V3.8.2 fails to compile on Fedora 34
-* [#467](../issues/467): Let executable return errors in Inverter::process()
-* [#482](../issues/482): Some data missing on 2nd Inverter
+* Fixed [#476](../issues/476): V3.8.2 fails to compile on Fedora 34
+* Fixed [#467](../issues/467): Let executable return errors in Inverter::process()
+* Fixed [#482](../issues/482): Some data missing on 2nd Inverter
 
 ----
 ## 3.8.2 (22-MAY-2021) (bugfix release)
 ### Fixes:
-* [#455](../issues/455): Voltages and Currents in .csv file swapped for battery inverter
-* [#428](../issues/428): SBFspotUploadDaemon crash
-* [#459](../issues/459): Incorrect Calculated EToday
-* [#330](../issues/330): From Sqlite3 to MySQL
-* [#457](../issues/457): Serial number too big for defined field
+* Fixed [#455](../issues/455): Voltages and Currents in .csv file swapped for battery inverter
+* Fixed [#428](../issues/428): SBFspotUploadDaemon crash
+* Fixed [#459](../issues/459): Incorrect Calculated EToday
+* Fixed [#330](../issues/330): From Sqlite3 to MySQL
+* Fixed [#457](../issues/457): Serial number too big for defined field
 
 ----
 ## 3.8.1 (18-APR-2021) (bugfix release)
@@ -403,67 +416,6 @@ You need to install **libboost-all-dev**
 Added more inverter types
 * Issues 91,92,93,94,95,96,98  
 
-Recognized inverters (Solar/Wind):  
-
-|||||
-|---|---|---|---|
-SB 240-10
-SB 3300-11|SB 3800-11
-SB 2000HF-30|SB 2500HF-30|SB 3000HF-30
-SB 2000HFUS-30|SB 2500HFUS-30|SB 3000HFUS-30|SB 2000HFUS-32
-SB 2500HFUS-32|SB 3000HFUS-32
-SB 2800i|SB 3000K|SB 1100LV
-SB 2100TL|SB 3300TL|SB 4200TL|SB 5000TL
-SB 3300TL HC|SB 4200TL HC|SB 5000TL HC
-SB 1300TL-10|SB 1600TL-10
-SB 3000TL-20|SB 3600TL-20|SB 4000TL-20|SB 5000TL-20
-SB 3000TL-21|SB 3600TL-21|SB 4000TL-21|SB 5000TL-21
-SB 1900TLJ
-SB 3000TL-JP-21|SB 3500TL-JP-21|SB 4000TL-JP-21|SB 4500TL-JP-21
-SB 3000TL-JP-22|SB 3500TL-JP-22|SB 4000TL-JP-22|SB 4500TL-JP-22
-SB 2000TLST-21|SB 2500TLST-21|SB 3000TLST-21
-SB 8000TLUS|SB 9000TLUS|SB 10000TLUS|SB 6000TLUS-12
-SB 7000TLUS-12|SB 8000TLUS-12|SB 9000TLUS-12|SB 10000TLUS-12
-SB 11000TLUS-12
-SB 3000TL-US-22|SB 3800TL-US-22|SB 4000TL-US-22|SB 5000TL-US-22
-SB 5000TLW
-SB 700U|SB 1100U|SB 3300U|SB 3800U
-SB 3000US|SB 4000US|SB 5000US|SB 6000US
-SB 7000US|SB 8000US
-SB 3800US-10|SB 240-US-10
-SB 3000US-12|SB 3800US-12|SB 4000US-12|SB 5000US-12
-SB 6000US-12|SB 7000US-12|SB 8000US-12
-SB 700|SB 1100|SB 1200|SB 1700
-SB 2500|SB 2800|SB 3000|SB 3300
-SB 3800
-SMC 4600A|SMC 5000A|SMC 6000A|SMC 6500A
-SMC 7000A
-SMC 4600A-11|SMC 5000A-11|SMC 6000A-11
-SMC 7000HV
-SMC 7000HVRP
-SMC 6000TL|SMC 7000TL|SMC 8000TL|SMC 9000TL
-SMC 10000TL|SMC 11000TL
-SMC 9000TLRP|SMC 10000TLRP|SMC 11000TLRP
-SMC 6000UL
-SMC 5000|SMC 6000
-STP 8000TL-10|STP 10000TL-10|STP 12000TL-10|STP 15000TL-10
-STP 17000TL-10|STP 20000TL-10
-STP 5000TL-20|STP 6000TL-20|STP 7000TL-20|STP 8000TL-20
-STP 9000TL-20
-STP 15000TLEE-10|STP 20000TLEE-10|STP 15000TLHE-10|STP 20000TLHE-10
-STP 12000TL-US-10|STP 15000TL-US-10|STP 20000TL-US-10|STP 24000TL-US-10
-WB 2000HF-30|WB 2500HF-30|WB 3000HF-30
-WB 2000HFUS-30|WB 2500HFUS-30|WB 3000HFUS-30
-WB 2000HFUS-32|WB 2500HFUS-32|WB 3000HFUS-32
-WB 3600TL-20|WB 5000TL-20
-WB 3000TL-21|WB 3600TL-21|WB 4000TL-21|WB 5000TL-21
-WB 2000TLST-21|WB 2500TLST-21|WB 3000TLST-21|WB 3000TL-US-22
-WB 3800TL-US-22|WB 4000TL-US-22|WB 5000TL-US-22
-WTP 5000TL-20|WTP 6000TL-20|WTP 7000TL-20|WTP 8000TL-20
-WTP 9000TL-20
-
-:heavy_exclamation_mark: Not all inverters in the list have bluetooth. See [SMA® website](https://www.sma.de/en/products/overview.html) for more info.
-
 ----
 ## 2.1.0 (Final) (21-SEP-2013)
 ### Fixes:
@@ -507,29 +459,6 @@ There is still an issue when your SMA® network has more than 1 master (Webbox®
 ### Changes & Enhancements
 * Added SMC6000TL
 
-Recognized inverters:
-
-|||||||
-|---|---|---|---|---|---|
-SB1200|SB2500|SB3000|SB3300
-SB1600TL|SB2100TL|SB3600TL
-SB1300TL-10|SB1600TL-10
-SB3000TL-20|SB4000TL-20|SB5000TL-20
-SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
-SB2500TLST-21|SB3000TLST-21
-SB3300TL HC
-SB2000HF-30|SB2500HF-30|SB3000HF-30
-SMC5000A|SMC6000A
-SMC6000TL
-STP5000TL-20|STP6000TL-20|STP7000TL-20
-STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
-STP15000TLHE-10|STP20000TLHE-10
-STP15000TLEE-10|STP20000TLEE-10
-SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
-SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
-
-Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
-
 ----
 ## 2.1.0-RC1 (27-JUN-2013)
 ### Fixes:
@@ -547,28 +476,6 @@ Your Inverter is not in the list? SBFspot will definitely work but just doesn't 
 * Config parameter SynchTime defaults to 'ON' 
 * Code cleanup
 
-Recognized inverters:
-
-|||||||
-|---|---|---|---|---|---|
-SB1200|SB2500|SB3000|SB3300
-SB1600TL|SB2100TL|SB3600TL
-SB1300TL-10|SB1600TL-10
-SB3000TL-20|SB4000TL-20|SB5000TL-20
-SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
-SB2500TLST-21|SB3000TLST-21
-SB3300TL HC
-SB2000HF-30|SB2500HF-30|SB3000HF-30
-SMC5000A|SMC6000A
-STP5000TL-20|STP6000TL-20|STP7000TL-20
-STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
-STP15000TLHE-10|STP20000TLHE-10
-STP15000TLEE-10|STP20000TLEE-10
-SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
-SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
-
-Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
-
 ----
 ## 2.0.6 (09-JUN-2013)
 ### Fixes:
@@ -583,28 +490,6 @@ Your Inverter is not in the list? SBFspot will definitely work but just doesn't 
 * Quiet mode (-q)
 * Disable csv export (-nocsv)
 * "New CFG parameter: CSV_Spot_TimeSource (Inverter|Computer)"
-
-Recognized inverters:
-
-|||||||
-|----|----|----|----|----|----|
-SB1200|SB2500|SB3000|SB3300
-SB1600TL|SB2100TL|SB3600TL
-SB1600TL-10
-SB3000TL-20|SB4000TL-20|SB5000TL-20
-SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
-SB2500TLST-21|SB3000TLST-21
-SB3300TL HC
-SB2000HF-30|SB2500HF-30|SB3000HF-30
-SMC5000A|SMC6000A
-STP5000TL-20|STP6000TL-20|STP8000TL-20
-STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
-STP15000TLHE-10|STP20000TLHE-10
-STP15000TLEE-10|STP20000TLEE-10
-SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
-SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
-
-Your Inverter is not in the list? SBFspot will definitely work but just doesn't recognize the device.
 
 ----
 ## 2.0.5 (09-APR-2013)
@@ -623,24 +508,6 @@ Your Inverter is not in the list? SBFspot will definitely work but just doesn't 
 * Issues 27: Unknown Inverter Type in version 2.03
 * Issues 28: CSV Extended header delimiter is hard coded to "semicolon"
 * minor issue with Firmware version printout
-### Changes & Enhancements
-Recognizes these inverters:
-
-|||||||
-|----|----|----|----|----|----|
-SB2500|SB3000|SB3300
-SB1600TL|SB2100TL|SB3600TL
-SB1600TL-10
-SB3000TL-20|SB4000TL-20|SB5000TL-20
-SB3000TL-21|SB3600TL-21|SB4000TL-21|SB5000TL-21
-SB2500TLST-21|SB3000TLST-21
-SB3300TL HC
-SB2000HF-30|SB2500HF-30|SB3000HF-30
-SMC5000A|SMC6000A
-STP8000TL-10|STP10000TL-10|STP12000TL-10|STP15000TL-10|STP17000TL-10
-STP15000TLHE-10|STP20000TLHE-10|STP15000TLEE-10|STP20000TLEE-10
-SB4000US|SB5000US|SB6000US|SB7000US|SB8000US
-SB6000TL-US|SB7000TL-US|SB8000TL-US|SB9000TL-US|SB10000TL-US|SB11000TL-US
 
 ----
 ## 2.0.3 (12-MAR-2013)
