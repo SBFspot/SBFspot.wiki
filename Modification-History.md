@@ -1,6 +1,11 @@
+## 3.9.2 (12-JAN-2022) (bugfix release)
+### Fixes:
+* [#511](../issues/511): Segmentation fault on V3.9.1
+
+----
 ## 3.9.1 (03-JAN-2022) (bugfix release)
 ### Fixes:
-* Fixed [#508](../issues/508): No contents written into the csv file: 'spot'
+* [#508](../issues/508): No contents written into the csv file: 'spot'
 
 ----
 ## 3.9.0 (28-DEC-2021) (minor release)
