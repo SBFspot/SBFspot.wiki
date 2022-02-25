@@ -1,3 +1,11 @@
+## 3.9.3 (25-FEB-2022) (bugfix release)
+### Fixes:
+* Return real error code when logon failed (deprecated E_LOGONFAILED)
+* [#519](../issues/519): SMA2500TLST values wrong in CSV
+* [#520](../issues/520): Output format modified - earlier format had standard format with 2 MPPT's
+* [#522](../issues/522): Redundant loop
+
+----
 ## 3.9.2 (12-JAN-2022) (bugfix release)
 ### Fixes:
 * [#511](../issues/511): Segmentation fault on V3.9.1
