@@ -188,12 +188,12 @@ SBFspotUploadDaemon v2.0.0 - Redesigned for systemd (Thanks to Jonathan de Boyne
 ----
 ## 3.3.3 (09-JAN-2017) (unreleased bugfix)
 ### Fixes:
-* [Issue C167](https://sbfspot.codeplex.com/workitem/167): SMA SB6.0-US Communication Hanging
+* Issue C167: SMA SB6.0-US Communication Hanging
 
 ----
 ## 3.3.2 (20-SEP-2016) (patch)
 ### Fixes:
-* [Issue C160](https://sbfspot.codeplex.com/workitem/160): Doesn't compile with gcc 6.1.1 (Fedora 24)
+* Issue C160: Doesn't compile with gcc 6.1.1 (Fedora 24)
 
 ----
 ## 3.3.1 (31-MAY-2016) (bugfix release - stable)
@@ -205,7 +205,7 @@ This release does not contain the functionalities of V3.2.0
 	* SynchTime=7  -> Time is adjusted once a week
 	* SynchTime=30  -> Time is adjusted once a month
 ### Fixes:
-* [Issue C150](https://sbfspot.codeplex.com/workitem/150): SBFspotUploadDaemon not uploading after upgrade to Ubuntu 16.04
+* Issue C150: SBFspotUploadDaemon not uploading after upgrade to Ubuntu 16.04
 
 ----
 ## 3.3.0 (05-APR-2016) (minor release - beta)
@@ -223,33 +223,33 @@ This release does not contain the functionalities of V3.2.0
 ----
 ## 3.1.5 (05-APR-2016) (bugfix release)
 ### Fixes:
-* [Issue C126](https://sbfspot.codeplex.com/workitem/126): Sync time issue
-* [Issue C138](https://sbfspot.codeplex.com/workitem/138): Segfault when SMA is not ready after sun up (was not fixed in 3.1.4)
+* Issue C126: Sync time issue
+* Issue C138: Segfault when SMA is not ready after sun up (was not fixed in 3.1.4)
 
 ----
 ## 3.1.4 (02-MAR-2016) (bugfix release)
 ### Fixes:
-* [Issue C115](https://sbfspot.codeplex.com/workitem/115): Monthdata shifted 1 day
-* [Issue C130](https://sbfspot.codeplex.com/workitem/130): One inverter one day off in MIS mode
-* ~~[Issue C138](https://sbfspot.codeplex.com/workitem/138): Segfault when SMA is not ready after sun up~~
+* Issue C115: Monthdata shifted 1 day
+* Issue C130: One inverter one day off in MIS mode
+* ~~Issue C138: Segfault when SMA is not ready after sun up~~
 * Issue reported by e-mail: Energy Meter timeout fix
 ## 3.1.3 (26-SEP-2015) (Unreleased bugfix)
 ## 3.1.2 (22-SEP-2015) (bugfix release)
 ### Changes:
 * Removed Active Power Control (-apl)
 ### Fixes:
-* [Issue C129](https://sbfspot.codeplex.com/workitem/129): SBFspotUploadDaemon 3.1.1 gives error message
-* [Issue C131](https://sbfspot.codeplex.com/workitem/131): Donation status changes 'lost' in v3.1.1
-* [Issue C133](https://sbfspot.codeplex.com/workitem/133): 123Solar: There is no data to export!
+* Issue C129: SBFspotUploadDaemon 3.1.1 gives error message
+* Issue C131: Donation status changes 'lost' in v3.1.1
+* Issue C133: 123Solar: There is no data to export!
 
 ----
 ## ~~3.1.1 (08-SEP-2015) (bugfix release)~~
-:heavy_exclamation_mark: Read [this thread](https://sbfspot.codeplex.com/discussions/645251) about V3.1.1 retirement.
+:heavy_exclamation_mark: Read this thread about V3.1.1 retirement.
 ### Enhancements:
 * Improved -apl command line switch (Set Active Power Limit)
 ### Fixes:
-* [Issue C113](https://sbfspot.codeplex.com/workitem/113): Communication issues with Sunny Boy 1.5
-* [Issue C127](https://sbfspot.codeplex.com/workitem/127): SBFspot-3.1.0 doesn't build on CentOS_6
+* Issue C113: Communication issues with Sunny Boy 1.5
+* Issue C127: SBFspot-3.1.0 doesn't build on CentOS_6
 
 ----
 ## 3.1.0 (29-JUL-2015) (beta)
@@ -259,109 +259,109 @@ This release does not contain the functionalities of V3.2.0
 * Added Active Power Control (reduces the AC power of your inverter)
 	* New -apl command line switch (Set Active Power Limit)
 	* New -sn command line switch (Serial Number)
-* Better handling of "exec_query: database is locked" messages ([Issue C114](https://sbfspot.codeplex.com/workitem/114))
+* Better handling of "exec_query: database is locked" messages (Issue C114)
 ### Fixes:
-* [Issue C110](https://sbfspot.codeplex.com/workitem/110): Arch Linux: SBFspot does not compile with BOOST 1.58
-* [Issue C115](https://sbfspot.codeplex.com/workitem/115): Monthdata shifted 1 day
-* [Issue C118](https://sbfspot.codeplex.com/workitem/118): Compile error in boost_ext.cpp
+* Issue C110: Arch Linux: SBFspot does not compile with BOOST 1.58
+* Issue C115: Monthdata shifted 1 day
+* Issue C118: Compile error in boost_ext.cpp
 
 ----
 ## 3.0.8 (24-MAY-2015) Bugfix Release (beta)
 ### Fixes:
-* [Issue C108](https://sbfspot.codeplex.com/workitem/108): SBFspot v307 crashes for daily export
-* [Issue C109](https://sbfspot.codeplex.com/workitem/109): Bad request 400: Power value too high for system size
+* Issue C108: SBFspot v307 crashes for daily export
+* Issue C109: Bad request 400: Power value too high for system size
 ### Enhancements:
 * Added -startdate CLI option
 
 ----
 ## 3.0.7 (19-APR-2015) Bugfix Release (beta)
 ### Fixes:
-* [Issue C90](https://sbfspot.codeplex.com/workitem/90): SBFspot still creating 1970 .csv files
-* [Issue C96](https://sbfspot.codeplex.com/workitem/96): SBFspot generates '1970'-daily file
-* [Issue C103](https://sbfspot.codeplex.com/workitem/103): Eleminate confusion: apply name: session-id iso SN
-* [Issue C105](https://sbfspot.codeplex.com/workitem/105): Error in calculating Power Output - Too High
-* [Issue C106](https://sbfspot.codeplex.com/workitem/106): Compilation error of v307
+* Issue C90: SBFspot still creating 1970 .csv files
+* Issue C96: SBFspot generates '1970'-daily file
+* Issue C103: Eleminate confusion: apply name: session-id iso SN
+* Issue C105: Error in calculating Power Output - Too High
+* Issue C106: Compilation error of v307
 
 ----
 ## 3.0.6 (23-FEB-2015) Bugfix Release (unreleased beta)
 ### Enhancements:
 Although not tested by me, I've been told this SBFspot version compiles and runs successfully on MIPS router with [OpenWRT](https://openwrt.org)
 ### Fixes:
-* [Issue C98](https://sbfspot.codeplex.com/workitem/98): Inverter Serial wrong on big endian architecture
+* Issue C98: Inverter Serial wrong on big endian architecture
 
 ----
 ## 3.0.5 (30-DEC-2014) Bugfix Release (beta)
 ### Fixes:
-* [Issue C58](https://sbfspot.codeplex.com/workitem/58): Crash when modif of user-defined params
-* [Issue C79](https://sbfspot.codeplex.com/workitem/79): Sigsegv using mysql export
-* ~~ [Issue C89](https://sbfspot.codeplex.com/workitem/89): Error during reading data from convertor~~
+* Issue C58: Crash when modif of user-defined params
+* Issue C79: Sigsegv using mysql export
+* ~~ Issue C89: Error during reading data from convertor~~
 
 ----
 ## 3.0.4 (21-DEC-2014) Bugfix Release (beta)
 **BT devices only**
 ### Fixes:
-* [Issue C76](https://sbfspot.codeplex.com/workitem/76): SBFspot in loop
+* Issue C76: SBFspot in loop
 
 ----
 ## 3.0.3 (15-DEC-2014) Bugfix Release
 ### Fixes:
-* [Issue C77](https://sbfspot.codeplex.com/workitem/77): SBFspotUploadDaemon 3.02 won't compile on raspberry
-* [Issue C78](https://sbfspot.codeplex.com/workitem/78): No SQL transactions with MySQL
-* [Issue C84](https://sbfspot.codeplex.com/workitem/84): Mismatch between extracted config in stdout and SBFspot.cfg
-* [Issue C87](https://sbfspot.codeplex.com/workitem/87): Unknown Inverter Type for SB7000TL-US-22
-* [Issue C88](https://sbfspot.codeplex.com/workitem/88): Version check problem MySQL
+* Issue C77: SBFspotUploadDaemon 3.02 won't compile on raspberry
+* Issue C78: No SQL transactions with MySQL
+* Issue C84: Mismatch between extracted config in stdout and SBFspot.cfg
+* Issue C87: Unknown Inverter Type for SB7000TL-US-22
+* Issue C88: Version check problem MySQL
 
 ----
 ## 3.0.2 (09-NOV-2014) Bugfix Release
 ### Fixes:
-* [Issue C18](https://sbfspot.codeplex.com/workitem/18): Efficiency value
-* [Issue C60](https://sbfspot.codeplex.com/workitem/60): PacTot is not populated
-* [Issue C65](https://sbfspot.codeplex.com/workitem/65): SBFspotUploadDaemon failed
-* [Issue C72](https://sbfspot.codeplex.com/workitem/72): 123solar and SMA - temperature
-* [Issue C73](https://sbfspot.codeplex.com/workitem/73): Endianness issue
-* [Issue C74](https://sbfspot.codeplex.com/workitem/74): Double data in Monthdata tables
+* Issue C18: Efficiency value
+* Issue C60: PacTot is not populated
+* Issue C65: SBFspotUploadDaemon failed
+* Issue C72: 123solar and SMA - temperature
+* Issue C73: Endianness issue
+* Issue C74: Double data in Monthdata tables
 
 ----
 ## 3.0.1 (11-SEP-2014)
 ### Enhancements:
-* -nosql command line parameter added to disable SQL export ([Issue C51](https://sbfspot.codeplex.com/workitem/51))
-* BTConnectRetries config parameter added to set max #connections for Bluetooth ([Issue C28](https://sbfspot.codeplex.com/workitem/28))
+* -nosql command line parameter added to disable SQL export (Issue C51))
+* BTConnectRetries config parameter added to set max #connections for Bluetooth (Issue C28)
 * On 1st day of the month and -am1 specified, force to -am2 to get last day of previous month
 * ShowConfig() added (debugging aid)
 ### Fixes:
-* [Issue C54](https://sbfspot.codeplex.com/workitem/54): Wrong data in month-output; Shifted 1 day
-* [Issue C55](https://sbfspot.codeplex.com/workitem/55): Upload error with SQLite
+* Issue C54: Wrong data in month-output; Shifted 1 day
+* Issue C55: Upload error with SQLite
 
 ----
 ## 3.0.0 (29-AUG-2014) 2nd Anniversary Release
 ### Enhancements:
 * SQL support
 * New Linux daemon or Windows service handles upload to PVoutput.org
-* Support for PVoutput configurable data fields V7-V12 ([Issue C32](https://sbfspot.codeplex.com/workitem/32))
+* Support for PVoutput configurable data fields V7-V12 (Issue C32)
 ### Fixes:
-* [Issue C40](https://sbfspot.codeplex.com/workitem/40): Typo in Total DC Power
-* [Issue C41](https://sbfspot.codeplex.com/workitem/41): SB2000HF-30 - smaspot v > 2.06 - incorrect
-* [Item](https://sbfspot.codeplex.com/discussions/560691): getSystemData() returned -1: Unknown error
+* Issue C40: Typo in Total DC Power
+* Issue C41: SB2000HF-30 - smaspot v > 2.06 - incorrect
+* Item: getSystemData() returned -1: Unknown error
 * Various items: Uninitialized inverterdata
 
 ----
 ## 2.4.5a (17-AUG-2014)
 ### Fixes:
-* [Issue C46](https://sbfspot.codeplex.com/workitem/46): SBFspot not silent when running with -q (123Solar users only)
+* Issue C46: SBFspot not silent when running with -q (123Solar users only)
 
 ----
 ## 2.4.5 (28-MAY-2014)
 In complex setups (including Webbox®, Sunny Home Manager®, SMA® radio-controlled sockets, etc...) it is now possible to connect directly to your inverter. To take advantage of this feature, you need to set MIS_Enabled=0
 When you have multiple inverters, you will need a config for each inverter
 ### Workaround for:
-* [Issue C36](https://sbfspot.codeplex.com/workitem/36): SBFspot >2.06a incompatible with SMA Webbox®
-* [Issue C25](https://sbfspot.codeplex.com/workitem/25): Fail to read 2nd Inverter
-* [Issue C16](https://sbfspot.codeplex.com/workitem/16): Problem with SMA homemanager®
+* Issue C36: SBFspot >2.06a incompatible with SMA Webbox®
+* Issue C25: Fail to read 2nd Inverter
+* Issue C16: Problem with SMA homemanager®
 
 ----
 ## 2.4.4 (27-APR-2014)
 ### Fixes:
-* [Issue C30](https://sbfspot.codeplex.com/workitem/30): Events incorrectly decoded (64-bit Linux only)
+* Issue C30: Events incorrectly decoded (64-bit Linux only)
 
 ----
 ## 2.4.3 (Unreleased)
@@ -371,13 +371,13 @@ When you have multiple inverters, you will need a config for each inverter
 ----
 ## 2.4.2 (31-MAR-2014)
 ### Fixes:
-* [Issue C17+23](https://sbfspot.codeplex.com/workitem/23): Day archive fails due to DST transition (Thanks Ruud_B for the fix provided)
+* Issue C17/C23: Day archive fails due to DST transition (Thanks Ruud_B for the fix provided)
 
 ----
 ## 2.4.1 (16-FEB-2014)
 ### Fixes:
-* [Issue C6](https://sbfspot.codeplex.com/workitem/6): Install problem for v240 rc4203 - files to install
-* [Issue C8](https://sbfspot.codeplex.com/workitem/8): Config reference with Windows Version 2.4
+* Issue C6: Install problem for v240 rc4203 - files to install
+* Issue C8: Config reference with Windows Version 2.4
 * Added DeviceClass Battery Inverter (8007) to TagList
 * Fixed date range for events CSV
 ### Changes:
