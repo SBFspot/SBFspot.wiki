@@ -1,3 +1,11 @@
+## 3.9.4 (25-MAR-2022) (bugfix release)
+### Fixes:
+* Fail on incompatible firmware version (see [iobroker.net](https://forum.iobroker.net/topic/52761/sbfspot-funktioniert-nicht-communication-error))
+* Improved SPW device discovery
+* Handle returncode 21 (E_LRINOTAVAIL)
+* Handle returncode -1 (Implement retry comm)
+
+----
 ## 3.9.3 (25-FEB-2022) (bugfix release)
 ### Fixes:
 * Return real error code when logon failed (deprecated E_LOGONFAILED)
