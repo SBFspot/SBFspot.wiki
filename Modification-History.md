@@ -1,3 +1,12 @@
+## 3.9.5 (05-JUN-2022) (bugfix release)
+### Fixes and improvements:
+* Fix Events not written to database introduced in V3.9.0 (MySQL/MariaDB only)
+* [#527](../issues/527) Data too long for column 'OldValue'
+* [#539](../issues/539) Garbage in battery CSV file
+* Improved event decoding
+* Add SBFspotVersion and Plantname to mqtt stream
+
+----
 ## 3.9.4 (25-MAR-2022) (bugfix release)
 ### Fixes:
 * Fail on incompatible firmware version (see [iobroker.net](https://forum.iobroker.net/topic/52761/sbfspot-funktioniert-nicht-communication-error))
