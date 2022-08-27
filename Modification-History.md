@@ -1,3 +1,9 @@
+## 3.9.6 (27-AUG-2022) (bugfix release)
+### Fixes and improvements:
+* [#549](../issues/549) After upgrade to v395, the CSV file is no longer written
+* [#559](../issues/559) SBFspotUploadDaemon log to stdout?
+
+----
 ## 3.9.5 (05-JUN-2022) (bugfix release)
 ### Fixes and improvements:
 * Fix Events not written to database introduced in V3.9.0 (MySQL/MariaDB only)
