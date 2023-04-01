@@ -1,3 +1,12 @@
+## 3.9.7 (01-APR-2023) (bugfix release)
+### Fixes and improvements:
+* [#567](../issues/567) Segmentation fault when connection address is missing
+* [#599](../issues/599) Added https support for PVOutput uploads
+* [#630](../issues/630) Battery related values all zero (Hybrid Inverter)
+* -version command line argument added
+* Taglists updated
+
+----
 ## 3.9.6 (27-AUG-2022) (bugfix release)
 ### Fixes and improvements:
 * [#549](../issues/549) After upgrade to v395, the CSV file is no longer written
