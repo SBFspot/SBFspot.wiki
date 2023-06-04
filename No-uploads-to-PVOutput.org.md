@@ -75,10 +75,20 @@ sqlite> select * from vwdaydata order by timestamp desc limit 5;
 ```
 Query PVOutput upload data: (Replace Serial with yours or comment out with --)    
 You should see at least 1 record
-```
+``` SQL
 SELECT strftime('%Y%m%d,%H:%M',TimeStamp) DTTM,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12
 FROM [vwPvoData]
 WHERE TimeStamp>DATE(DATE(),'-14 day')
+    AND PVoutput IS NULL
+--  AND Serial=2100123456
+ORDER BY TimeStamp
+LIMIT 5;
+```
+MySQL/MariaDB version:
+``` SQL
+SELECT DATE_FORMAT(Timestamp,'%Y%m%d,%H:%i') DTTM,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12
+FROM vwPvoData
+WHERE TimeStamp>NOW()-INTERVAL 14 DAY
     AND PVoutput IS NULL
 --  AND Serial=2100123456
 ORDER BY TimeStamp
