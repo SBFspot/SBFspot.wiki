@@ -89,7 +89,6 @@ sqlite>.quit
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg    
 ```
-sudo mkdir /usr/local/bin/sbfspot.3
 cd /usr/local/bin/sbfspot.3
 sudo cp SBFspot.default.cfg SBFspot.cfg
 ```
