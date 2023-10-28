@@ -14,28 +14,30 @@ Run this command on your Pi and follow the self-explaining menu:
 It runs as root, so you might want to take a look at the script first.
 
 # ⭐️ _**Installation**_
-### :exclamation: _This installation manual is intended for SBFspot V3.4.0 and higher_
-
 **Update package lists:**  
 ```
-sudo apt-get update
+sudo apt update
+```
+**Install required build packages:**
+```
+sudo apt -y install make g++
 ```
 **Install Bluetooth (required, even with Speedwire):**    
 ```
-sudo apt-get -y --no-install-recommends install bluetooth libbluetooth-dev
+sudo apt -y --no-install-recommends install bluetooth libbluetooth-dev
 ```
 **Install boost:**
 * Required libraries only (Recommended):
 ```
-sudo apt-get install -y libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
+sudo apt -y install libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev
 ```
-* Complete build system:
+* Complete build system (Optional - not needed if above libraries are installed):
 ```
-sudo apt-get install -y libboost-all-dev
+sudo apt -y install libboost-all-dev
 ```
 **Install SQLite:**
 ```
-sudo apt-get install -y sqlite3 libsqlite3-dev
+sudo apt -y install sqlite3 libsqlite3-dev
 ```
 **Create directories:**
 ```
@@ -48,7 +50,7 @@ sudo chown -R $USER:$USER /var/log/sbfspot.3
 **Download sourcecode to your Raspberry Pi:**    
 Take a look [here](https://github.com/SBFspot/SBFspot/releases) for the latest version and set `sbfspot_version` variable accordingly:
 ```
-sbfspot_version=3.8.3
+sbfspot_version=3.9.7
 wget –c https://github.com/SBFspot/SBFspot/archive/V$sbfspot_version.tar.gz
 ```
 **Untar the sourcecode:**    
@@ -57,6 +59,7 @@ tar -xvf V$sbfspot_version.tar.gz -C SBFspot --strip-components 1
 ```
 If you want to build the latest master branch:    
 ```
+sudo apt -y install git
 git clone https://github.com/SBFspot/SBFspot.git
 ```
 **Compile SBFspot with SQLite support:**
@@ -74,10 +77,6 @@ cd ~/smadata
 sqlite3 SBFspot.db < ~/SBFspot/SBFspot/CreateSQLiteDB.sql
 ```
 This should create ~/smadata/SBFspot.db    
-:exclamation: If you are upgrading, use `Update_340_SQLite.sql`
-```
-sqlite3 SBFspot.db < ~/SBFspot/SBFspot/Update_340_SQLite.sql
-```
 As a quick test, you can already execute a simple query:
 ```
 sqlite3 SBFspot.db
@@ -90,6 +89,7 @@ sqlite>.quit
 # ⭐️ _**Configuration**_
 For new installations, copy or rename SBFspot.cfg.default to SBFspot.cfg    
 ```
+sudo mkdir /usr/local/bin/sbfspot.3
 cd /usr/local/bin/sbfspot.3
 sudo cp SBFspot.default.cfg SBFspot.cfg
 ```
@@ -100,14 +100,20 @@ sudo nano SBFspot.cfg
 Following configuration options have to be modified – The others can keep their default values.    
 * `BTAddress` : Bluetooth address of device closest to Raspberry Pi (Use `hcitool scan` to find it)    
 If you have more than one inverter, each inverter should have the same NetID > 1 and Config option `MIS_Enabled=1`    
-:exclamation: Make sure to disable `IP_Address` with `#` in front.  
+
+❗ Make sure to disable `IP_Address` with `#` in front.  
 * `IP_Address` : Fixed IP address for Speedwire connected devices. If you have more than one inverter, enter the comma separated IP-addresses. `MIS_Enabled` is only used for Bluetooth    
-:exclamation: Make sure to disable `BTaddress` with `#` in front.    
+
+❗ Make sure to disable `BTaddress` with `#` in front.    
 * `Password` : Password for user – default is 0000    
 * `Plantname` : Name for your installation    
 * `Latitude` and `Longitude` : co-ordinates of your installation, used for sunrise and sunset calculation. https://www.gps-coordinates.net/maps
 * `Timezone` : See `date_time_zonespec.csv` for a valid timezone or type `cat /etc/timezone`    
-* `SQL_Database` : Path to SQLite database – default `~/smadata/SBFspot.db`    
+
+❗ Following paths are hardcoded for user `pi`. Change this if required.
+* `SQL_Database` : Path to SQLite database – default `/home/pi/smadata/SBFspot.db`    
+* `OutputPath` : Path to CSV files – default `/home/pi/smadata/%Y`
+* `OutputPathEvents` : Path to CSV files for inverter events – default `/home/pi/smadata/%Y/Events`
 
 # ⭐️ _**Testing**_
 ```
@@ -126,7 +132,7 @@ sqlite> select * from inverters;
 2100276197|SB4000TL|SB 4000TL-20|03.01.05.R|1409041928|178|0.332|14969.5|15967.7|15502.0|OK|Closed|0.0
 sqlite> .quit
 ```
-:exclamation: Make sure you are in the ~/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
+❗ Make sure you are in the ~/smadata directory (or provide the fullpath to the db) If not, you will create an empty db
 
 # ⭐️ _**Automation**_
 To collect data, SBFspot should run every 5 minutes from 06:00 till 22:55 and once a day (05:55) for month data and events. To achieve this, create two scripts and cronjobs:
@@ -169,7 +175,7 @@ To upload your data to [PVoutput](https://pvoutput.org) you need a (free) accoun
 
 **Install Curl:**  
 ```
-sudo apt-get install -y libcurl4-openssl-dev
+sudo apt -y install libcurl4-openssl-dev
 ```
 **Compile SBFspotUploadDaemon with SQLite support:**  
 ```
@@ -196,23 +202,12 @@ Following configuration options have to be modified.
 Example: `200212345:4321`  
 If you have more than one inverter, you'll need a PVoutput System ID for each inverter. Separate all systems with a comma.  
 Example: `200212345:4321,200223456:4322`  
-:exclamation: Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
+❗ Don't use the same System ID for multiple inverters, or data of this system will be overwritten each time.  
 * `PVoutput_Key` : Your personal API key  
 * `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
 * `LogDir` : Path for logfiles `/var/log/sbfspot.3`
 
-**Make it autostart after reboot:**  
-:exclamation: Due to issues with `service` file when using SBFspot V3.4.x (or below), preferred method to autostart daemon is via `rc.local`:    
-```
-sudo nano /etc/rc.local
-```
-**Add these lines above `exit 0`:**
-```
-#Start SBFspotUploadDaemon
-/usr/local/bin/sbfspot.3/SBFspotUploadDaemon 
-```
- 
-For SBFspot V3.5.0 (daemon V2.0.0) and above: Create a `service` file:
+Create a `service` file:
 ```
 sudo nano /usr/local/bin/sbfspot.3/SBFspotUpload.service
 ```
@@ -329,7 +324,7 @@ CREATE VIEW vwPvoData AS
     LEFT JOIN vwAvgConsumption AS cons ON dd.Timestamp = cons.Nearest5min 
     ORDER BY dd.Timestamp DESC; 
  ```
-:exclamation: You can only change the `V5..V12` parameters. `V1..V4` are fixed. Also, make sure all `V1..V12` are present.
+❗ You can only change the `V5..V12` parameters. `V1..V4` are fixed. Also, make sure all `V1..V12` are present.
 
 When in [PVoutput donation mode](https://pvoutput.org/help.html#donations), you can make use of `V7..V12` (BTW, I'm not affiliated with PVoutput)
 
@@ -371,12 +366,14 @@ cd ~
 rm -r SBFspot
 rm V$sbfspot_version.tar.gz
 ```
-:exclamation: When running for a few months, the log directory will get pretty full. Until now I cleaned this manually, but I found a nice command [here](https://github.com/seriouswebby/doc/blob/master/SBFSpot.md) to automate the cleaning.
+❗ When running for a few months, the log directory will get pretty full. Until now I cleaned this manually, but I found a nice command [here](https://github.com/seriouswebby/doc/blob/master/SBFSpot.md) to automate the cleaning.
 The line below creates a scheduled task `cron` at 01:00 to delete all logs older than 1 week:
 ```
 (crontab -l ; echo '0 1 * * * find /var/log/sbfspot.3/ -name "*.log" -mtime +7 -delete')|crontab -
 ```
-Customize at will.
+
+❗ As from SBFspot V3.9.6, the above cleaning of log files is not needed anymore.  
+Syslog is used instead. Check with `journalctl -r -u SBFspotUpload`
 
 # ⭐️ _**Remarks**_
 In some circumstances, auto-detection of inverters won't work. If this is the case, you can use a config file for each inverter. Change `BTAddress` or `IP_Address` and the `plantname` in each config and run SBFspot for every inverter.
@@ -396,7 +393,7 @@ SBFspot -v -cfgSB4000.cfg
 SBFspot -v -cfgSB3600.cfg
 ```
 
-:exclamation: Run `SBFspot -?` to explore all other arguments  
+❗ Run `SBFspot -?` to explore all other arguments  
 
 ### See also:
 [HowTo add Ambient Temperature to your PVoutput.org graphs](./Ambient-Temperature-PVoutput)    
