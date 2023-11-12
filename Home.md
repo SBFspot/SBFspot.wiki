@@ -3,6 +3,7 @@
 # **Documentation**
 ### SBFspot V3.4.0 and higher
 * [SBFspot Installation on Linux with SQLite](https://github.com/SBFspot/SBFspot/wiki/Installation-Linux-SQLite)
+* [SBFspot Installation on Linux with MySQL | MariaDB](https://github.com/SBFspot/SBFspot/wiki/Installation-Linux-MySQL-%7C-MariaDB)
 
 ### SBFspot V3.3.2 and lower
 * [SBFspot V3 Quick Reference Linux EN 1.0](https://github.com/SBFspot/SBFspot/files/1696796/SBFspot.V3.Quick.Reference.Linux.EN.1.0.pdf)    
