@@ -206,11 +206,11 @@ Example: `200212345:4321,200223456:4322`
 * `SQL_Database` : Path to SQLite db – Must be the same as in SBFspot.cfg  
 * `LogDir` : Path for logfiles `/var/log/sbfspot.3`
 
-Create a `service` file:
+**Create a service file:**
 ```
 sudo nano /usr/local/bin/sbfspot.3/SBFspotUpload.service
 ```
-**Add these lines:**
+Add these lines:
 ```
 [Unit]
 Description=SBFspot Upload Daemon
