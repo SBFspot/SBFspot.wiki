@@ -1,3 +1,11 @@
+## 3.9.8 (23-JAN-2024) (bugfix release)
+### Fixes and improvements:
+* MQTT stream to Custom CSV
+* Fail on incompatible firmware version when MIS_ENABLED=0 (See [#37](../issues/37) [#535](../issues/535) [#678](../issues/678))
+* [#578](../issues/578) Corrupted/Future data from Inverter
+* [#635](../issues/635) The mystery of the sole 2.5 min interval datapoint... and it's corrupt
+
+----
 ## 3.9.7 (01-APR-2023) (bugfix release)
 ### Fixes and improvements:
 * [#567](../issues/567) Segmentation fault when connection address is missing
