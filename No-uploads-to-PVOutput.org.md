@@ -6,7 +6,7 @@ This wiki page gives you some troubleshooting tips when upload to PVOutput.org f
 ```
 Current Inverter Time: 27/03/2020 21:46:16
 ```
-To set correct time for Bluetooth connected inverters, execute `SBFspot -settime`. Unfortunately, this command doesn't work on all inverters. In that case, you can use [SunnyExplorer for Windows](https://www.sma.de/en/products/monitoring-control/sunny-explorer.html)
+To set correct time for Bluetooth connected inverters, execute `SBFspot -settime`. Unfortunately, this command doesn't work on all inverters. In that case, you can use [SunnyExplorer for Windows](https://www.sma.de/en/products/monitoring-control/sunny-explorer.html)  
 Speedwire/Webconnect connected inverters should get their date/time from the network.
 
 ### Check run status of daemon:    
