@@ -39,8 +39,8 @@ The SID and the API key can be found on the [PVOutput settings page](https://pvo
 First, check systemd log for possible issues:    
 `journalctl -r -u SBFspotUpload.service`    
 
-Depending on the setup, actual daemon logging is stored in `/home/pi/smadata/logs` or `/var/logs/sbfspot.3`    
-`cat /var/logs/sbfspot.3/SBFspotUpload20200326.log`
+Depending on the setup, actual daemon logging is stored in `/home/pi/smadata/logs` or `/var/log/sbfspot.3`    
+`cat /var/log/sbfspot.3/SBFspotUpload20200326.log`
 ```
 [00:17:18] INFO: SBFspotUploadDaemon Version 2.0.0
 [00:17:18] INFO: Starting Daemon...
