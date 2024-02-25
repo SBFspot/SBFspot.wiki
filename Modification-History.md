@@ -1,3 +1,12 @@
+## 3.9.9 (25-FEB-2024) (bugfix release)
+### Fixes and improvements:
+* [#442](../issues/442) Failed to get current plant time
+* [#532](../issues/532) SBFspotUpload service stops when remote SQL server is temporarily down
+* Added SqlQueryInterval to Upload service/daemon config option
+* Fix Y2038 issue (See [#688](../issues/688) Not able to set inverter time)
+* [#692](../issues/692) Compile failure on Debian 12 - 64 bit
+
+----
 ## 3.9.8 (23-JAN-2024) (bugfix release)
 ### Fixes and improvements:
 * MQTT stream to Custom CSV
