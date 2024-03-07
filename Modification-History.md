@@ -1,4 +1,5 @@
-## 3.9.9 (25-FEB-2024) (bugfix release)
+## ~~3.9.9 (25-FEB-2024) (bugfix release)~~
+Regression test failed. Release retired.
 ### Fixes and improvements:
 * [#442](../issues/442) Failed to get current plant time
 * [#532](../issues/532) SBFspotUpload service stops when remote SQL server is temporarily down
