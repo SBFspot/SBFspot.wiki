@@ -1,3 +1,11 @@
+## 3.9.10 (14-JUN-2024) (bugfix release)
+### Fixes and improvements:
+* Fix regression (Month data shifted by one day on some systems)
+* [#694](../issues/694) Corrupt data
+* Removed redundant events sorting
+* [#701](../issues/701) Double data in Monthdata table
+
+----
 ## ~~3.9.9 (25-FEB-2024) (bugfix release)~~
 Regression test failed. Release retired.
 ### Fixes and improvements:
