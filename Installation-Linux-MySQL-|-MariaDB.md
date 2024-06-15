@@ -36,6 +36,11 @@ sudo apt -y install libboost-all-dev
 ```
 sudo apt -y install mariadb-client libmariadb-dev
 ```
+**Create symlink to satisfy `#include <mysql/mysql.h>`**
+```
+sudo ln -s /usr/include/mariadb /usr/include/mysql
+```
+
 **Create directories:**
 ```
 cd ~
