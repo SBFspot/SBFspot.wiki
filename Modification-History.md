@@ -1,3 +1,10 @@
+## 3.9.11 (18-JUN-2024) (bugfix release)
+### Fixes and improvements:
+* Fix [#700](../issues/700) Partial ArchiveDayData after PacketID mismatch
+* Fix [#695](../issues/695) Error compiling on recent Armbian / arm debian with mariadb reference to deprecated include <mysql/mysql.h>
+* Prepare for SMAdata2+ protocol decoder plugin
+
+----
 ## 3.9.10 (14-JUN-2024) (bugfix release)
 ### Fixes and improvements:
 * Fix regression (Month data shifted by one day on some systems)
