@@ -1,3 +1,12 @@
+## 3.9.12 (22-FEB-2025) (bugfix release)
+### Fixes and improvements:
+* Added "include" keyword to config (See [#720](../issues/720))
+* Fix SBFspot not completely quiet when using -q (See [#721](../issues/721))
+* Tightened some debug messages
+* Fix [#722](../issues/722) Data for Sunny Tripower 8.0 SE is not exported to 123Solar
+* Fix [#723](../issues/723) Cannot build with Boost V1.87 (remove deprecated method from_string())
+
+----
 ## 3.9.11 (18-JUN-2024) (bugfix release)
 ### Fixes and improvements:
 * Fix [#700](../issues/700) Partial ArchiveDayData after PacketID mismatch
