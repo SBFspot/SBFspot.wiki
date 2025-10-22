@@ -50,7 +50,7 @@ sudo chown -R $USER:$USER /var/log/sbfspot.3
 **Download sourcecode to your Raspberry Pi:**    
 Take a look [here](https://github.com/SBFspot/SBFspot/releases) for the latest version and set `sbfspot_version` variable accordingly:
 ```
-sbfspot_version=3.9.7
+sbfspot_version=3.9.12
 wget –c https://github.com/SBFspot/SBFspot/archive/V$sbfspot_version.tar.gz
 ```
 **Untar the sourcecode:**    
